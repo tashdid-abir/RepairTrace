@@ -1,0 +1,23 @@
+# Local environments and credentials
+.venv/
+.env
+.env.*
+!.env.example
+# Python and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+# Build and generated output
+build/
+dist/
+*.egg-info/
+*.log
+# Local Streamlit configuration
+.streamlit/secrets.toml
+# Operating system files
+.DS_Store
+Thumbs.db

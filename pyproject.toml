@@ -1,0 +1,31 @@
+[project]
+name = "repairtrace"
+version = "0.1.0"
+description = "Provenance-enabled device repair and warranty management on Oracle."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.2",
+    "httpx>=0.29.0",
+    "oracledb>=26.2.0",
+    "pydantic-settings>=2.16.4",
+    "streamlit>=1.68.0",
+    "uvicorn>=0.55.0",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
