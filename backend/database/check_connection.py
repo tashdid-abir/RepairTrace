@@ -3,7 +3,7 @@ import sys
 import oracledb
 from pydantic import ValidationError
 
-from backend.db.connection import EXPECTED_PACKAGES, check_connection
+from backend.database.connection import check_connection, packages_ready
 
 
 def main() -> int:
@@ -30,16 +30,13 @@ def main() -> int:
     for package in packages:
         print(f"    {package['name']:<16} {package['type']:<13} {package['status']}")
 
-    expected_rows = len(EXPECTED_PACKAGES) * 2 
-    all_valid = len(packages) == expected_rows and all(
-        package["status"] == "VALID" for package in packages
-    )
-    if not all_valid:
+    if not packages_ready(packages):
         print("PROBLEM: a project package is missing or not VALID.")
         return 1
 
     print("All good: the backend can reach the repair_api procedures.")
     return 0
+
 
 if __name__ == "__main__":
     sys.exit(main())

@@ -1,7 +1,7 @@
 import pytest
 
 from backend.core.config import get_settings
-from backend.db import connection as db
+from backend.database import connection as db
 
 
 class FakeCursor:
@@ -58,6 +58,7 @@ def fake_environment(monkeypatch):
     yield
     get_settings.cache_clear()
 
+
 def test_get_connection_passes_the_settings_to_oracledb(monkeypatch):
     seen = {}
 
@@ -72,6 +73,7 @@ def test_get_connection_passes_the_settings_to_oracledb(monkeypatch):
         "password": "secret-pw",
         "dsn": "localhost:1521/XEPDB1",
     }
+
 
 def test_check_connection_reports_what_oracle_said(monkeypatch):
     monkeypatch.setattr(db.oracledb, "connect", lambda **kwargs: FakeConnection())

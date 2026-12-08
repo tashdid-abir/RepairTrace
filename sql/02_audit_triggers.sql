@@ -7,10 +7,10 @@
     Create the event package, seven guard/audit pairs, and two protection triggers.
 
     How to run in CMD / SQL*Plus:
-    @02_audit.sql
+    @02_audit_triggers.sql
 
     Requirements:
-    Execute 01_schema.sql first.
+    Execute 01_create_tables.sql first.
     Public business calls use an event and savepoint. Calls do not COMMIT.
     Audit rows share the business transaction and are rolled back with it.
 */

@@ -23,7 +23,7 @@ How to run:
 
     4. Execute the following command:
 
-        @05_demo.sql
+        @05_demo_workflow.sql
 
 Requirements:
     - SQL*Plus must be installed.

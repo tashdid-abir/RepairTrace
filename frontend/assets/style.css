@@ -1,0 +1,614 @@
+
+#repairtrace-review {--rp-accent:#f5b077;--rp-radius:14px;--rp-bg:#242428;--rp-surface:#242428;--rp-ink:#f2f2f3;--rp-sub:#b4b4c0;--rp-line:#414149;--rp-tint:#242428;--rp-error:#f1aaa4;color:var(--rp-ink);font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:1.55;width:100%;color-scheme:light}
+#repairtrace-review * {box-sizing:border-box}
+#repairtrace-review .rtp-shell {display:grid;grid-template-columns:190px minmax(0,1fr);background:var(--rp-bg);border:1px solid var(--rp-line);border-radius:20px;overflow:clip}
+#repairtrace-review .rtp-sidebar {background:#18181b;color:#f2f2f3;padding:26px 14px;display:flex;flex-direction:column;gap:28px}
+#repairtrace-review .rtp-brand {display:flex;align-items:center;gap:9px;background:transparent;border:0;color:inherit;padding:0;text-align:left;font:inherit;font-size:19px;font-weight:650;letter-spacing:-.6px}
+#repairtrace-review .rtp-brand small {display:block;font-size:10px;letter-spacing:0;font-weight:400;color:#b4b4c0;margin-top:4px}
+#repairtrace-review .rtp-mark {display:grid;place-content:center;background:linear-gradient(140deg,#ffb461,#f5832d);border-radius:7px 18px 7px 7px;width:38px;height:40px;flex:none;font-size:27px;font-weight:850;font-style:italic;color:#f2f2f3;position:relative;box-shadow:inset 0 -3px 0 #cd6617}
+#repairtrace-review .rtp-brand-trace {color:#f5b077}
+#repairtrace-review .rtp-mark span {position:absolute;right:6px;bottom:1px;color:#8bd5ac}
+#repairtrace-review .rtp-side-label {font-size:10px;letter-spacing:1.7px;color:#f2f2f3;margin-bottom:-12px}
+#repairtrace-review #rtp-nav {display:grid;gap:8px}
+#repairtrace-review .rtp-nav-button {border:0;background:transparent;color:#f2f2f3;display:flex;align-items:center;gap:10px;padding:11px 10px;font:inherit;text-align:left;border-radius:10px}
+#repairtrace-review .rtp-nav-button[aria-current="page"] {background:#433025;color:#f5b077;box-shadow:inset 3px 0 0 #ef862c}
+#repairtrace-review .rtp-nav-button:hover {background:#18181b;color:#f2f2f3}
+#repairtrace-review .rtp-nav-button[aria-current="page"]:hover {background:#433025;color:#f5b077}
+#repairtrace-review svg {width:18px;height:18px;flex:none}
+#repairtrace-review .rtp-side-footer {margin-top:auto;display:flex;gap:10px;padding-top:40px;color:#f2f2f3;font-size:12px}
+#repairtrace-review .rtp-side-footer small {color:#f2f2f3}
+#repairtrace-review .rtp-workspace {min-width:0}
+#repairtrace-review .rtp-topbar {padding:18px 24px;background:var(--rp-surface);border-bottom:1px solid var(--rp-line);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+#repairtrace-review .rtp-overline {font-size:10px;letter-spacing:1.6px;color:var(--rp-sub)}
+#repairtrace-review #rtp-location {font-size:18px;font-weight:600}
+#repairtrace-review .rtp-topbar-page #rtp-location {font-weight:400;flex:1;min-width:210px}
+#repairtrace-review .rtp-topbar-page #rtp-location h1 {font-size:26px;letter-spacing:-.7px}
+#repairtrace-review .rtp-topbar-page + #rtp-main > .rtp-tabs:first-child {margin-top:0}
+#repairtrace-review .rtp-actor {font-size:11px;color:#f2f2f3;display:grid;gap:6px;max-width:100%;padding:9px 11px;background:#242428;border:1px solid #414149;border-radius:12px}
+#repairtrace-review #rtp-actor {width:240px;max-width:100%;padding:8px 10px;font-size:12px;font-weight:500;background:var(--rp-role-bg,#242428);color:var(--rp-role-ink,#f2f2f3);border-color:var(--rp-role-border,#414149)}
+#repairtrace-review .rtp-actor[data-role="front-desk"],#repairtrace-review option[data-role="front-desk"] {--rp-role-bg:#433025;--rp-role-ink:#f5b077;--rp-role-border:#414149}
+#repairtrace-review .rtp-actor[data-role="inspector"],#repairtrace-review option[data-role="inspector"] {--rp-role-bg:#29292f;--rp-role-ink:#b4b4c0;--rp-role-border:#414149}
+#repairtrace-review .rtp-actor[data-role="supervisor"],#repairtrace-review option[data-role="supervisor"] {--rp-role-bg:#34293f;--rp-role-ink:#c9a7ef;--rp-role-border:#414149}
+#repairtrace-review .rtp-actor[data-role="manager"],#repairtrace-review option[data-role="manager"] {--rp-role-bg:#20382d;--rp-role-ink:#8bd5ac;--rp-role-border:#414149}
+#repairtrace-review #rtp-actor option {background:var(--rp-role-bg,#242428);color:var(--rp-role-ink,#f2f2f3);padding:10px 12px}
+@supports (appearance:base-select) {
+  #repairtrace-review #rtp-actor,#repairtrace-review #rtp-actor::picker(select) {appearance:base-select}
+  #repairtrace-review #rtp-actor::picker(select) {background:#242428;border:1px solid #414149;border-radius:12px;padding:6px;box-shadow:0 10px 30px #17325724}
+  #repairtrace-review #rtp-actor option {border-radius:7px;margin:3px 0;gap:8px}
+  #repairtrace-review #rtp-actor option::checkmark {color:var(--rp-role-ink)}
+}
+#repairtrace-review #rtp-main {padding:26px;min-height:520px;min-width:0}
+#repairtrace-review .rtp-receipt {max-width:860px;margin:0 auto;background:#242428;border:1px solid var(--rp-line);border-radius:18px;overflow:hidden}
+#repairtrace-review .rtp-receipt-header {display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 28px;background:#20382d;border-bottom:1px solid #414149}
+#repairtrace-review .rtp-receipt-success {display:flex;gap:14px;align-items:center}
+#repairtrace-review .rtp-receipt-check {display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:#20382d;color:#8bd5ac}
+#repairtrace-review .rtp-receipt-check svg {width:24px;height:24px}
+#repairtrace-review .rtp-receipt-header h2 {font-size:23px;letter-spacing:-.5px}
+#repairtrace-review .rtp-receipt-number {text-align:right;display:grid;gap:7px;justify-items:end}
+#repairtrace-review .rtp-receipt-number strong {font-size:15px}
+#repairtrace-review .rtp-receipt-body {padding:26px 28px}
+#repairtrace-review .rtp-receipt-identity {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+#repairtrace-review .rtp-receipt-section {min-width:0}
+#repairtrace-review .rtp-receipt-section h3 {display:flex;align-items:center;gap:8px;font-size:12px;color:var(--rp-sub);font-weight:500;margin-bottom:11px}
+#repairtrace-review .rtp-receipt-section h3 svg {color:#f5b077;width:16px;height:16px}
+#repairtrace-review .rtp-receipt-section > strong {display:block;font-size:19px;overflow-wrap:anywhere}
+#repairtrace-review .rtp-receipt-section p {font-size:13px;color:var(--rp-sub);margin-top:6px;overflow-wrap:anywhere}
+#repairtrace-review .rtp-receipt-dates {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:24px 0;padding:20px 0;border-top:1px solid var(--rp-line);border-bottom:1px solid var(--rp-line)}
+#repairtrace-review .rtp-receipt-dates dt {font-size:11px;color:var(--rp-sub);margin-bottom:6px}
+#repairtrace-review .rtp-receipt-dates dd {font-size:13px;margin:0}
+#repairtrace-review .rtp-receipt-problem p {font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+#repairtrace-review .rtp-receipt-problem h3 {font-size:12px;font-weight:500;color:var(--rp-sub);margin-bottom:8px}
+#repairtrace-review .rtp-receipt-footer {border-top:1px solid var(--rp-line);padding:20px 28px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;background:#242428}
+#repairtrace-review .rtp-receipt-staff {display:flex;gap:10px;align-items:center}
+#repairtrace-review .rtp-receipt-staff > span {width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#242428;color:#f2f2f3}
+#repairtrace-review .rtp-receipt-staff small {display:block;font-size:11px;color:var(--rp-sub);margin-bottom:3px}
+#repairtrace-review .rtp-receipt-staff strong {font-size:13px}
+@media(max-width:600px) {#repairtrace-review .rtp-receipt-header,#repairtrace-review .rtp-receipt-body,#repairtrace-review .rtp-receipt-footer {padding:20px}#repairtrace-review .rtp-receipt-identity {grid-template-columns:1fr;gap:22px}#repairtrace-review .rtp-receipt-dates {grid-template-columns:1fr;gap:15px}#repairtrace-review .rtp-receipt-number {text-align:left;justify-items:start}}
+#repairtrace-review .rtp-repair-banner {background:#242428;border:1px solid var(--rp-line);border-radius:16px;padding:22px;margin:18px 0 22px}
+#repairtrace-review .rtp-banner-top {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:17px}
+#repairtrace-review .rtp-banner-identity {display:flex;gap:14px;align-items:center;margin-bottom:18px}
+#repairtrace-review .rtp-banner-identity h2 {font-size:23px}
+#repairtrace-review .rtp-banner-identity p {margin-top:5px;color:var(--rp-sub);font-size:13px}
+#repairtrace-review .rtp-banner-info {display:flex;flex-wrap:wrap;gap:20px 32px;padding-top:16px;border-top:1px solid var(--rp-line)}
+#repairtrace-review .rtp-banner-info div {display:grid;gap:5px;font-size:13px}
+#repairtrace-review .rtp-banner-info dt {color:var(--rp-sub);font-size:11px}
+#repairtrace-review .rtp-banner-info dd {margin:0}
+#repairtrace-review .rtp-banner-fault {flex:1;min-width:180px}
+#repairtrace-review .rtp-estimate-layout {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:20px;align-items:start}
+#repairtrace-review .rtp-estimate-panel {background:#242428;border:1px solid var(--rp-line);border-radius:16px;overflow:hidden;min-width:0}
+#repairtrace-review .rtp-estimate-heading {padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rp-line)}
+#repairtrace-review .rtp-estimate-heading h2 {display:flex;align-items:center;gap:9px}
+#repairtrace-review .rtp-estimate-heading h2 svg {color:#f5b077}
+#repairtrace-review .rtp-estimate-heading > span {font-size:11px;color:var(--rp-sub)}
+#repairtrace-review .rtp-part-picker {padding:20px 22px;background:#242428;border-bottom:1px solid var(--rp-line)}
+#repairtrace-review .rtp-part-picker .rtp-fields {grid-template-columns:minmax(0,1fr) 85px;margin:0}
+#repairtrace-review .rtp-part-picker .rtp-actions {margin-top:12px}
+#repairtrace-review .rtp-part-picker .rtp-button {width:100%;display:flex;justify-content:center;gap:8px;align-items:center}
+#repairtrace-review .rtp-estimate-empty {padding:38px 22px;text-align:center;display:grid;justify-items:center;gap:12px;color:var(--rp-sub);font-size:12px}
+#repairtrace-review .rtp-estimate-empty svg {width:28px;height:28px;color:#b4b4c0}
+#repairtrace-review .rtp-estimate-empty strong {color:var(--rp-ink);font-size:14px}
+#repairtrace-review .rtp-draft-line {display:flex;gap:12px;align-items:center;padding:18px 22px;border-bottom:1px solid var(--rp-line);flex-wrap:wrap}
+#repairtrace-review .rtp-draft-line > div {flex:1;min-width:120px;display:grid;gap:7px;font-size:13px}
+#repairtrace-review .rtp-draft-line small {color:var(--rp-sub);font-size:11px}
+#repairtrace-review .rtp-draft-line > strong {font-size:13px}
+#repairtrace-review .rtp-draft-line .rtp-button {padding:7px;background:#433025;color:#f5b077;border-color:#414149}
+#repairtrace-review .rtp-draft-subtotal {display:flex;justify-content:space-between;gap:12px;padding:18px 22px;font-size:13px}
+#repairtrace-review .rtp-estimate-body {padding:20px 22px}
+#repairtrace-review .rtp-estimate-body .rtp-field + .rtp-field {margin-top:18px}
+#repairtrace-review .rtp-estimate-body textarea {min-height:110px}
+#repairtrace-review .rtp-estimate-totals {display:grid;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid var(--rp-line);font-size:13px}
+#repairtrace-review .rtp-estimate-totals > div {display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#repairtrace-review .rtp-estimate-total {padding:16px;background:#242428;border-radius:10px;color:#f2f2f3;align-items:center}
+#repairtrace-review .rtp-estimate-total strong {font-size:22px}
+#repairtrace-review .rtp-estimate-save {width:100%;margin-top:18px;display:flex;justify-content:center;align-items:center;gap:8px}
+#repairtrace-review .rtp-estimate-next {margin-top:12px;text-align:center;font-size:11px;color:var(--rp-sub)}
+#repairtrace-review .rtp-inspection-layout {grid-template-columns:repeat(2,minmax(0,1fr))}
+#repairtrace-review .rtp-inspection-author {display:flex;align-items:center;gap:8px;padding:16px 22px;font-size:12px;color:var(--rp-sub);border-bottom:1px solid var(--rp-line)}
+#repairtrace-review .rtp-inspection-costs {display:grid;gap:12px;font-size:13px}
+#repairtrace-review .rtp-inspection-costs > div {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#repairtrace-review .rtp-inspection-notes {margin-top:20px;padding-top:16px;border-top:1px solid var(--rp-line)}
+#repairtrace-review .rtp-inspection-notes > span {font-size:11px;color:var(--rp-sub)}
+#repairtrace-review .rtp-inspection-notes p {font-size:13px;line-height:1.7;margin-top:7px;overflow-wrap:anywhere}
+#repairtrace-review .rtp-inspection-dates {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:#242428;border-radius:10px;padding:15px;margin:0 0 20px}
+#repairtrace-review .rtp-inspection-dates dt {font-size:11px;color:var(--rp-sub)}
+#repairtrace-review .rtp-inspection-dates dd {margin:6px 0 0;font-size:13px}
+#repairtrace-review .rtp-decision {margin:20px 22px 0;padding:0;border:1px solid #63837a;border-radius:14px;background:#242428;color:#f5f8ff;overflow:hidden;--decision-ink:#c1f4d5;--decision-tint:#224633;--decision-icon:#346749}
+#repairtrace-review .rtp-decision-rejected {--decision-ink:#ffd5db;--decision-tint:#512d35;--decision-icon:#753e4b;border-color:#ae6d79}
+#repairtrace-review .rtp-decision-heading {display:flex;align-items:center;gap:12px;padding:18px 20px;background:var(--decision-tint);color:var(--decision-ink)}
+#repairtrace-review .rtp-decision-status-icon {display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--decision-icon);flex:none}
+#repairtrace-review .rtp-decision-status-icon svg {width:21px;height:21px}
+#repairtrace-review .rtp-decision-heading small {font-size:11px;display:block;margin-bottom:3px}
+#repairtrace-review .rtp-decision-heading h3 {font-size:17px;font-weight:600}
+#repairtrace-review .rtp-decision-charge {display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:22px 20px 18px;font-size:12px;border-bottom:1px solid var(--rp-line)}
+#repairtrace-review .rtp-decision-charge > span {color:var(--rp-sub)}
+#repairtrace-review .rtp-decision-charge strong {font-size:30px;line-height:1.2;letter-spacing:-.8px;color:var(--decision-ink)}
+#repairtrace-review .rtp-decision-explanation {padding:17px 20px;font-size:12px;line-height:1.8}
+#repairtrace-review .rtp-decision-notes {margin:0 20px 20px;padding:14px 16px;border-radius:9px;background:#242428}
+#repairtrace-review .rtp-decision-notes > span {display:flex;align-items:center;gap:7px;font-size:11px;color:var(--rp-sub)}
+#repairtrace-review .rtp-decision-notes p {font-size:13px;line-height:1.8;margin-top:8px;overflow-wrap:anywhere}
+#repairtrace-review .rtp-decision-author {display:flex;align-items:center;gap:10px;padding:15px 20px;border-top:1px solid var(--rp-line)}
+#repairtrace-review .rtp-decision-author > span {display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#242428;color:#b4b4c0;flex:none}
+#repairtrace-review .rtp-decision-author strong {font-size:12px;display:block}
+#repairtrace-review .rtp-decision-author time {font-size:11px;color:var(--rp-sub);display:block;margin-top:3px}
+#repairtrace-review .rtp-inspection-locked {color:var(--rp-sub);font-size:13px}
+#repairtrace-review .rtp-inspection-history {margin-top:24px}
+#repairtrace-review .rtp-inspection-history > h2 {margin-bottom:14px}
+#repairtrace-review .rtp-inspection-history details {background:#242428;border:1px solid var(--rp-line);border-radius:12px;padding:0;margin-top:10px}
+#repairtrace-review .rtp-inspection-history summary {padding:16px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px}
+#repairtrace-review .rtp-inspection-history summary strong {margin-left:auto}
+#repairtrace-review .rtp-history-evidence {border-top:1px solid var(--rp-line);padding:18px 20px}
+#repairtrace-review .rtp-history-evidence > p {font-size:13px;overflow-wrap:anywhere}
+#repairtrace-review .rtp-history-evidence .rtp-inspection-dates {margin-top:14px}
+#repairtrace-review .rtp-verdict-approved {background:#20382d;color:#8bd5ac}
+#repairtrace-review .rtp-verdict-rejected {background:#402a2c;color:#f1aaa4}
+#repairtrace-review .rtp-decision-timeline {display:grid;gap:14px}
+#repairtrace-review .rtp-decision-timeline .rtp-revision {margin:0;border-radius:14px;overflow:hidden}
+#repairtrace-review .rtp-decision-timeline .rtp-revision summary {display:grid;grid-template-columns:40px minmax(110px,1fr) auto minmax(120px,auto) 18px;gap:16px;padding:18px 22px;list-style:none}
+#repairtrace-review .rtp-revision summary::-webkit-details-marker {display:none}
+#repairtrace-review .rtp-revision summary:hover {background:#242428}
+#repairtrace-review .rtp-revision-icon {width:38px;height:38px;display:grid;place-items:center;border-radius:11px}
+#repairtrace-review .rtp-revision-icon svg {width:19px;height:19px}
+#repairtrace-review .rtp-revision-label,#repairtrace-review .rtp-revision-charge {display:grid;gap:4px}
+#repairtrace-review .rtp-decision-timeline summary .rtp-revision-label strong {margin:0;font-size:14px}
+#repairtrace-review .rtp-revision small {font-size:11px;color:var(--rp-sub)}
+#repairtrace-review .rtp-revision-charge {text-align:right}
+#repairtrace-review .rtp-decision-timeline summary .rtp-revision-charge strong {margin:0;font-size:16px}
+#repairtrace-review .rtp-revision-chevron {display:flex;color:var(--rp-sub);transition:transform .15s}
+#repairtrace-review .rtp-revision[open] .rtp-revision-chevron {transform:rotate(180deg)}
+#repairtrace-review .rtp-revision-body {border-top:1px solid var(--rp-line);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:24px;padding:24px 22px}
+#repairtrace-review .rtp-revision-body h3 {font-size:14px;margin-bottom:18px}
+#repairtrace-review .rtp-revision-evidence dl {display:grid;gap:15px;margin:0}
+#repairtrace-review .rtp-revision-evidence dt,#repairtrace-review .rtp-revision-notes > span {font-size:11px;color:var(--rp-sub)}
+#repairtrace-review .rtp-revision-evidence dd {font-size:13px;margin:5px 0 0}
+#repairtrace-review .rtp-revision-notes {margin-top:20px;padding-top:16px;border-top:1px solid var(--rp-line)}
+#repairtrace-review .rtp-revision-notes p {font-size:13px;line-height:1.8;margin-top:7px;overflow-wrap:anywhere}
+#repairtrace-review .rtp-revision-finances {min-width:0}
+#repairtrace-review .rtp-revision-finances .rtp-table-wrap {margin:0}
+#repairtrace-review .rtp-revision-finances th,#repairtrace-review .rtp-revision-finances td {padding:10px 8px;font-size:11px}
+#repairtrace-review .rtp-snapshot-totals {display:grid;gap:12px;margin-top:16px;font-size:13px}
+#repairtrace-review .rtp-snapshot-totals > div {display:flex;align-items:center;justify-content:space-between;gap:14px}
+#repairtrace-review .rtp-snapshot-total {padding-top:12px;border-top:1px solid var(--rp-line)}
+#repairtrace-review .rtp-snapshot-charge {padding:13px 14px;border-radius:9px;margin-top:2px}
+#repairtrace-review .rtp-snapshot-charge strong {font-size:18px}
+#repairtrace-review .rtp-catalog-layout {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(290px,1fr);gap:22px;align-items:start}
+#repairtrace-review .rtp-catalog-list {min-width:0}
+#repairtrace-review #rtp-parts-table {max-height:400px;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#b4b4c0 transparent;padding:2px 6px 5px 2px}
+#repairtrace-review .rtp-catalog-card {flex-shrink:0}
+#repairtrace-review .rtp-catalog-search {display:flex;align-items:center;gap:10px;padding:8px 14px;background:#242428;border:1px solid var(--rp-line);border-radius:10px;color:var(--rp-sub);margin-bottom:16px}
+#repairtrace-review .rtp-catalog-search input {background:transparent;border:0;padding:5px 0;font:inherit;font-size:13px;color:var(--rp-ink);width:100%;min-width:0}
+#repairtrace-review .rtp-catalog-cards {display:grid;gap:13px}
+#repairtrace-review .rtp-catalog-card {display:grid;grid-template-columns:38px minmax(0,1fr) auto 16px;align-items:center;gap:13px;text-align:left;width:100%;padding:21px 18px;background:#242428;border:1px solid var(--rp-line);border-radius:14px;color:var(--rp-ink);font:inherit;transition:background .15s,border-color .15s,box-shadow .15s}
+#repairtrace-review button.rtp-catalog-card:hover {background:#242428;border-color:#414149;box-shadow:0 4px 12px #1742790b}
+#repairtrace-review .rtp-catalog-card[aria-pressed="true"] {background:#242428;border-color:#414149}
+#repairtrace-review .rtp-catalog-part-icon {width:38px;height:40px;display:grid;place-items:center;border-radius:11px;background:#242428;color:#b4b4c0}
+#repairtrace-review .rtp-catalog-part-name,#repairtrace-review .rtp-catalog-part-price {display:grid;gap:6px;min-width:0}
+#repairtrace-review .rtp-catalog-part-name small,#repairtrace-review .rtp-catalog-part-price small {font-size:11px;color:var(--rp-sub)}
+#repairtrace-review .rtp-catalog-part-name strong {font-size:14px;overflow-wrap:anywhere}
+#repairtrace-review .rtp-catalog-part-price {text-align:right}
+#repairtrace-review .rtp-catalog-part-price strong {font-size:17px}
+#repairtrace-review .rtp-catalog-arrow {display:flex;align-items:center;color:#b4b4c0}
+#repairtrace-review .rtp-catalog-current {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;background:#242428;border-radius:9px;font-size:12px;margin-top:16px}
+#repairtrace-review .rtp-catalog-current + .rtp-field {margin-top:18px}
+#repairtrace-review .rtp-catalog-locked {background:#242428;border:1px solid var(--rp-line);border-radius:14px;padding:30px 24px;display:grid;gap:12px;justify-items:start}
+#repairtrace-review .rtp-catalog-locked > svg {color:#b4b4c0;width:25px;height:25px}
+#repairtrace-review .rtp-catalog-locked p {font-size:13px;line-height:1.8;color:var(--rp-sub)}
+#repairtrace-review .rtp-catalog-history {margin-top:30px}
+#repairtrace-review .rtp-history-toolbar {display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+#repairtrace-review .rtp-history-scope {display:flex;align-items:center;gap:6px}
+#repairtrace-review .rtp-catalog-events {display:grid;gap:12px}
+#repairtrace-review .rtp-catalog-event {--event-ink:#b4b4c0;--event-tint:#29292f;background:#242428;border:1px solid var(--rp-line);border-radius:14px;margin:0;overflow:hidden;padding:0}
+#repairtrace-review .rtp-catalog-event-insert {--event-ink:#8bd5ac;--event-tint:#20382d}
+#repairtrace-review .rtp-catalog-event-delete {--event-ink:#f1aaa4;--event-tint:#433025}
+#repairtrace-review .rtp-catalog-event > summary {display:grid;grid-template-columns:38px minmax(0,1fr) auto minmax(185px,auto) 17px;gap:15px;align-items:center;padding:19px 20px;list-style:none}
+#repairtrace-review .rtp-catalog-event > summary::-webkit-details-marker {display:none}
+#repairtrace-review .rtp-catalog-event > summary:hover {background:#242428}
+#repairtrace-review .rtp-catalog-event-icon {display:grid;place-items:center;width:38px;height:40px;border-radius:11px;background:var(--event-tint);color:var(--event-ink)}
+#repairtrace-review .rtp-catalog-event-title {display:grid;gap:5px;min-width:0}
+#repairtrace-review .rtp-catalog-event-title strong {font-size:14px;overflow-wrap:anywhere}
+#repairtrace-review .rtp-catalog-event-title small {font-size:11px;color:var(--rp-sub)}
+#repairtrace-review .rtp-catalog-operation {font-size:11px;display:inline-block;justify-self:start;padding:4px 9px;border-radius:20px;background:var(--event-tint);color:var(--event-ink)}
+#repairtrace-review .rtp-catalog-event-prices {display:flex;align-items:center;gap:10px;justify-content:flex-end;font-size:12px;flex-wrap:wrap}
+#repairtrace-review .rtp-catalog-event-prices > span {color:var(--rp-sub)}
+#repairtrace-review .rtp-catalog-event-prices > svg {width:14px;color:#b4b4c0}
+#repairtrace-review .rtp-catalog-event-prices strong {font-size:13px}
+#repairtrace-review .rtp-catalog-event[open] > summary > .rtp-catalog-arrow {transform:rotate(180deg)}
+#repairtrace-review .rtp-catalog-event-body {border-top:1px solid var(--rp-line);padding:22px}
+#repairtrace-review .rtp-catalog-before-after {display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);align-items:center;gap:16px}
+#repairtrace-review .rtp-catalog-before-after > section {background:#242428;border:1px solid var(--rp-line);border-radius:10px;padding:17px 18px;min-width:0}
+#repairtrace-review .rtp-catalog-before-after > section:last-child {background:var(--event-tint)}
+#repairtrace-review .rtp-catalog-before-after h3 {font-size:13px;margin-bottom:15px}
+#repairtrace-review .rtp-catalog-before-after section > span {display:block;font-size:11px;color:var(--rp-sub);margin-bottom:5px}
+#repairtrace-review .rtp-catalog-before-after section > strong {display:block;font-size:20px;overflow-wrap:anywhere}
+#repairtrace-review .rtp-catalog-change-arrow {display:grid;place-items:center;color:#b4b4c0}
+#repairtrace-review .rtp-catalog-event-meta {display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:12px;color:var(--rp-sub)}
+#repairtrace-review .rtp-catalog-event-meta > div {display:flex;align-items:center;gap:10px}
+#repairtrace-review .rtp-catalog-event-meta {background:#242428;border-radius:10px;padding:14px 16px;gap:18px}
+#repairtrace-review .rtp-catalog-event-meta small {display:block;font-size:11px;margin-bottom:4px}
+#repairtrace-review .rtp-catalog-event-meta strong,#repairtrace-review .rtp-catalog-event-meta time {display:block;font-size:13px;color:var(--rp-ink);font-weight:500}
+#repairtrace-review .rtp-history-avatar {display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#29292f;color:#b4b4c0}
+#repairtrace-review .rtp-catalog-audit {border:0;border-top:1px solid var(--rp-line);border-radius:0;padding:0;margin:18px 0 0}
+#repairtrace-review .rtp-catalog-audit > summary {font-size:12px;color:#b4b4c0;padding:13px 0 0}
+#repairtrace-review .rtp-catalog-audit .rtp-json {margin-top:14px}
+@media(max-width:960px) {#repairtrace-review .rtp-catalog-layout {grid-template-columns:1fr}}
+@media(max-width:650px) {#repairtrace-review .rtp-catalog-card {grid-template-columns:32px minmax(0,1fr) auto;gap:10px;padding:17px 14px}#repairtrace-review .rtp-catalog-card > .rtp-catalog-arrow {display:none}#repairtrace-review .rtp-catalog-part-icon {width:32px;height:36px}#repairtrace-review .rtp-catalog-part-price strong {font-size:14px}#repairtrace-review .rtp-catalog-event > summary {grid-template-columns:36px minmax(0,1fr) 17px;gap:10px;padding:17px}#repairtrace-review .rtp-catalog-event > summary > .rtp-catalog-arrow {grid-column:3;grid-row:1}#repairtrace-review .rtp-catalog-operation {grid-column:2;grid-row:2}#repairtrace-review .rtp-catalog-event-prices {grid-column:2 / -1;grid-row:3;justify-content:flex-start}#repairtrace-review .rtp-catalog-before-after {grid-template-columns:1fr}#repairtrace-review .rtp-catalog-change-arrow {transform:rotate(90deg)}#repairtrace-review .rtp-catalog-event-body {padding:18px}}
+#repairtrace-review .rtp-warranty-deduction {color:#8bd5ac}
+@media(max-width:760px) {#repairtrace-review .rtp-revision-body {grid-template-columns:1fr}#repairtrace-review .rtp-decision-timeline .rtp-revision summary {grid-template-columns:38px minmax(90px,1fr) auto;gap:12px}#repairtrace-review .rtp-revision-charge {grid-column:2;text-align:left}#repairtrace-review .rtp-revision-chevron {grid-column:3;grid-row:2;justify-self:end}}
+@media(max-width:960px) {#repairtrace-review .rtp-estimate-layout {grid-template-columns:1fr}}
+#repairtrace-review h1,#repairtrace-review h2,#repairtrace-review h3,#repairtrace-review p {margin:0}
+#repairtrace-review h1 {font-size:26px;line-height:1.2;letter-spacing:-.8px;font-weight:650}
+#repairtrace-review h2 {font-size:19px;letter-spacing:-.35px;font-weight:600}
+#repairtrace-review h3 {font-size:15px;font-weight:600}
+#repairtrace-review .rtp-sub {color:var(--rp-sub);font-size:12px;margin-top:7px}
+#repairtrace-review .rtp-eyebrow {font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--rp-sub);margin-bottom:9px}
+#repairtrace-review .rtp-hero {padding:30px;border-radius:var(--rp-radius);background:light-dark(#18181b,#18181b);color:#f2f2f3;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+#repairtrace-review .rtp-hero h1 {font-size:34px;max-width:470px;line-height:1.14;letter-spacing:-1.1px}
+#repairtrace-review .rtp-hero p {color:#f2f2f3;max-width:470px;font-size:13px;margin-top:13px}
+#repairtrace-review .rtp-hero .rtp-eyebrow {color:#8bd5ac}
+#repairtrace-review .rtp-hero-symbol {font-size:76px;font-weight:600;letter-spacing:-8px;color:#8bd5ac;opacity:.8;padding:0 10px}
+#repairtrace-review .rtp-hero-tags {display:flex;gap:8px;flex-wrap:wrap;margin-top:21px}
+#repairtrace-review .rtp-hero-tags span {font-size:10px;border:1px solid #414149;border-radius:20px;padding:4px 9px;color:#f2f2f3}
+#repairtrace-review .rtp-section {margin-top:24px}
+#repairtrace-review .rtp-cards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:14px}
+#repairtrace-review .rtp-action-card {background:var(--rp-surface);border:1px solid var(--rp-line);border-radius:var(--rp-radius);padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+#repairtrace-review .rtp-action-card .rtp-icon {color:var(--rp-accent);background:var(--rp-tint);border-radius:10px;padding:9px;display:flex}
+#repairtrace-review .rtp-action-card p {font-size:12px;color:var(--rp-sub);flex:1}
+#repairtrace-review .rtp-card-role {color:var(--rp-sub);font-size:10px;letter-spacing:.8px;text-transform:uppercase}
+#repairtrace-review .rtp-panel {background:var(--rp-surface);border:1px solid var(--rp-line);border-radius:var(--rp-radius);padding:22px;margin-top:18px}
+#repairtrace-review .rtp-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin-top:18px}
+#repairtrace-review label.rtp-field {display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--rp-ink);min-width:0}
+#repairtrace-review .rtp-full {grid-column:1/-1}
+#repairtrace-review input,#repairtrace-review select,#repairtrace-review textarea {font:inherit;font-size:13px;border:1px solid var(--rp-line);border-radius:9px;background:var(--rp-surface);color:var(--rp-ink);padding:10px 11px;width:100%;min-width:0}
+#repairtrace-review textarea {resize:vertical;min-height:84px}
+#repairtrace-review input:focus-visible,#repairtrace-review select:focus-visible,#repairtrace-review textarea:focus-visible,#repairtrace-review button:focus-visible {outline:3px solid color-mix(in srgb,var(--rp-accent),transparent 40%);outline-offset:3px}
+#repairtrace-review button {font:inherit;touch-action:manipulation}
+#repairtrace-review button:disabled {opacity:.55}
+#repairtrace-review .rtp-button {display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--rp-line);border-radius:9px;background:var(--rp-surface);color:var(--rp-ink);font-size:12px;text-decoration:none;transition:background .16s}
+#repairtrace-review .rtp-button:hover {background:var(--rp-bg)}
+#repairtrace-review .rtp-button.primary {background:var(--rp-accent);border-color:var(--rp-accent);color:var(--rp-onaccent,#f2f2f3)}
+#repairtrace-review .rtp-button.link {padding:5px 0;border:0;background:transparent;color:var(--rp-accent)}
+#repairtrace-review .rtp-actions {display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+#repairtrace-review .rtp-actions.between {justify-content:space-between}
+#repairtrace-review .rtp-note {padding:12px 15px;border-radius:10px;background:var(--rp-tint);color:var(--rp-ink);font-size:12px;margin-top:17px;border-left:3px solid var(--rp-accent)}
+#repairtrace-review .rtp-error {padding:12px 15px;color:var(--rp-error);background:light-dark(#402a2c,#18181b);border:1px solid light-dark(#414149,#414149);border-radius:10px;margin-top:16px;font-size:12px}
+#repairtrace-review .rtp-steps {display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0}
+#repairtrace-review .rtp-step {font-size:11px;color:var(--rp-sub);padding:7px 10px;border-radius:8px;background:var(--rp-surface);border:1px solid var(--rp-line)}
+#repairtrace-review .rtp-step.active {color:var(--rp-onaccent,#f2f2f3);background:var(--rp-accent);border-color:var(--rp-accent)}
+#repairtrace-review .rtp-tabs {display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+#repairtrace-review .rtp-tab {background:var(--rp-surface);border:1px solid var(--rp-line);border-radius:9px;padding:9px 12px;font-size:12px;color:var(--rp-sub)}
+#repairtrace-review .rtp-tab[aria-selected="true"] {background:var(--rp-accent);border-color:var(--rp-accent);color:var(--rp-onaccent,#f2f2f3)}
+#repairtrace-review .rtp-search {margin-top:18px}
+#repairtrace-review .rtp-list {display:grid;gap:10px;margin-top:16px}
+#repairtrace-review .rtp-list-row {display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--rp-surface);padding:15px 17px;border:1px solid var(--rp-line);border-radius:12px}
+#repairtrace-review .rtp-list-row strong {font-size:13px;font-weight:600}
+#repairtrace-review .rtp-customer-result {width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;padding:16px 17px;border:1px solid var(--rp-line);border-radius:12px;background:#242428;color:var(--rp-ink);transition:background .15s,border-color .15s,box-shadow .15s,transform .15s}
+#repairtrace-review .rtp-customer-result strong {font-size:13px;font-weight:600;display:block}
+#repairtrace-review .rtp-customer-result .rtp-meta {display:block}
+#repairtrace-review .rtp-customer-result:hover {background:#242428;border-color:#414149;box-shadow:inset 3px 0 0 #245796;transform:translateX(2px)}
+#repairtrace-review .rtp-result-arrow {color:#b4b4c0;font-size:19px;flex:none}
+#repairtrace-review .rtp-repair-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+#repairtrace-review .rtp-repair-result {display:flex;flex-direction:column;gap:14px;width:100%;min-width:0;padding:19px;text-align:left;border:1px solid #414149;border-radius:15px;background:#242428;color:#f2f2f3;transition:transform .15s,border-color .15s,box-shadow .15s}
+#repairtrace-review .rtp-repair-result:hover {border-color:#414149;box-shadow:0 7px 20px #17427912;transform:translateY(-2px)}
+#repairtrace-review .rtp-repair-top {display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;width:100%}
+#repairtrace-review .rtp-ticket {font-size:11px;color:#b4b4c0;font-weight:500}
+#repairtrace-review .rtp-repair-identity {display:flex;align-items:center;gap:12px;width:100%}
+#repairtrace-review .rtp-device-icon {width:37px;height:40px;border-radius:10px;background:#242428;display:grid;place-items:center;flex:none;color:#b4b4c0}
+#repairtrace-review .rtp-repair-name {display:block;font-size:17px;letter-spacing:-.3px;font-weight:600}
+#repairtrace-review .rtp-repair-model {display:block;font-size:12px;color:#b4b4c0;margin-top:3px}
+#repairtrace-review .rtp-card-chevron {margin-left:auto;color:#b4b4c0;display:flex;flex:none}
+#repairtrace-review .rtp-repair-fault {display:block;font-size:12px;line-height:1.55;flex:1;color:#b4b4c0}
+#repairtrace-review .rtp-repair-fault-label {display:block;font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:#b4b4c0;margin-bottom:4px}
+#repairtrace-review .rtp-repair-details {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;width:100%;padding-top:12px;border-top:1px solid #414149}
+#repairtrace-review .rtp-repair-detail {display:block;font-size:11px;overflow-wrap:anywhere;color:#b4b4c0}
+#repairtrace-review .rtp-repair-detail-label {display:block;font-size:10px;color:#b4b4c0;margin-bottom:3px}
+@media(max-width:620px) {#repairtrace-review .rtp-repair-grid {grid-template-columns:1fr}}
+#repairtrace-review .rtp-device-dates {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 0}
+#repairtrace-review .rtp-device-dates>div {padding:14px 16px;background:#242428;border-radius:10px;border:1px solid #414149}
+#repairtrace-review .rtp-device-dates>div:last-child {background:#433025;border-color:#414149}
+#repairtrace-review .rtp-device-dates dt {display:flex;align-items:center;gap:7px;font-size:11px;color:#b4b4c0}
+#repairtrace-review .rtp-device-dates dd {margin:7px 0 0 25px;font-size:15px;font-weight:600;color:#f2f2f3}
+#repairtrace-review .rtp-badge {font-size:10px;padding:4px 8px;border-radius:20px;background:var(--rp-tint);color:var(--rp-ink);display:inline-block;white-space:normal}
+#repairtrace-review .rtp-badge.rtp-stage-estimate {background:#433025;color:#f5b077}
+#repairtrace-review .rtp-badge.rtp-stage-inspection {background:#29292f;color:#b4b4c0}
+#repairtrace-review .rtp-badge.rtp-stage-evaluated {background:#20382d;color:#8bd5ac}
+#repairtrace-review .rtp-meta {font-size:11px;color:var(--rp-sub);margin-top:4px}
+#repairtrace-review .rtp-money-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+#repairtrace-review .rtp-money {padding:13px 15px;border-radius:11px;background:var(--rp-bg);min-width:0}
+#repairtrace-review .rtp-money span {display:block;font-size:11px;color:var(--rp-sub)}
+#repairtrace-review .rtp-money strong {display:block;font-size:16px;font-weight:600;margin-top:5px;overflow-wrap:anywhere}
+#repairtrace-review .rtp-table-wrap {overflow-x:auto;margin-top:15px}
+#repairtrace-review table {width:100%;border-collapse:collapse;font-size:12px;text-align:left}
+#repairtrace-review th {font-weight:500;font-size:11px;color:var(--rp-sub);background:var(--rp-bg)}
+#repairtrace-review th,#repairtrace-review td {padding:10px 9px;border-bottom:1px solid var(--rp-line);overflow-wrap:anywhere}
+#repairtrace-review details {margin-top:12px;border-bottom:1px solid var(--rp-line);padding-bottom:12px}
+#repairtrace-review summary {font-size:12px;font-weight:500}
+#repairtrace-review .rtp-json {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+#repairtrace-review pre {white-space:pre-wrap;overflow-wrap:anywhere;background:var(--rp-bg);padding:12px;border-radius:8px;font-size:11px;margin:6px 0 0}
+#repairtrace-review .rtp-footer {font-size:10px;color:var(--rp-sub);padding:0 26px 18px}
+#repairtrace-review .rtp-empty {padding:30px 0;color:var(--rp-sub);font-size:13px}
+#repairtrace-review .rtp-check {display:flex;align-items:center;gap:8px;font-size:12px;margin-top:14px}
+#repairtrace-review .rtp-check input {width:auto}
+#repairtrace-review .rtp-route {display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:14px 0;font-size:11px;color:var(--rp-sub)}
+#repairtrace-review .rtp-placeholder {color:var(--rp-sub);font-size:12px}
+#repairtrace-review .rtp-home-heading {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}
+#repairtrace-review .rtp-home-heading h1 {font-size:25px}
+#repairtrace-review .rtp-home-date {font-size:12px;color:var(--rp-sub)}
+#repairtrace-review .rtp-stage-summary {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:0 0 27px;border-bottom:1px solid var(--rp-line);margin-bottom:28px}
+#repairtrace-review .rtp-stage-summary strong {font-size:36px;font-weight:600;line-height:1.2;display:block;letter-spacing:-1px}
+#repairtrace-review .rtp-stage-summary span {font-size:12px;color:var(--rp-sub);display:block;margin-top:7px}
+#repairtrace-review .rtp-recent-repairs > h2 {margin-bottom:16px}
+#repairtrace-review .rtp-recent-charge {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;width:100%;padding-top:12px;border-top:1px solid #414149;font-size:12px}
+#repairtrace-review .rtp-recent-charge > span {color:var(--rp-sub)}
+#repairtrace-review .rtp-home-table h2 {padding:20px 20px 0}
+#repairtrace-review .rtp-home-table .rtp-table-wrap {margin-top:15px}
+#repairtrace-review .rtp-home-table th {padding-top:12px;padding-bottom:12px}
+#repairtrace-review .rtp-home-table td {padding-top:16px;padding-bottom:16px}
+#repairtrace-review .rtp-home-table tr:last-child td {border-bottom:0}
+#repairtrace-review .rtp-home-table .rtp-device {display:block;margin-top:3px;font-size:11px;color:var(--rp-sub)}
+#repairtrace-review .rtp-form-section + .rtp-form-section {border-top:1px solid var(--rp-line);margin-top:25px;padding-top:22px}
+#repairtrace-review .rtp-form-section h2 {font-size:17px;color:#f2f2f3}
+#repairtrace-review .rtp-customer-summary {margin-top:14px;padding:13px 15px;background:var(--rp-bg);border-radius:9px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+@media(max-width:760px) {#repairtrace-review .rtp-shell {grid-template-columns:1fr}#repairtrace-review .rtp-sidebar {padding:16px;gap:16px}#repairtrace-review #rtp-nav {display:flex;flex-wrap:wrap;gap:5px}#repairtrace-review .rtp-nav-button {padding:8px;font-size:12px}#repairtrace-review .rtp-side-label,#repairtrace-review .rtp-side-footer {display:none}#repairtrace-review .rtp-topbar {padding:15px 18px}#repairtrace-review #rtp-main {padding:18px}#repairtrace-review .rtp-hero h1 {font-size:29px}}
+@media(max-width:440px) {#repairtrace-review .rtp-cards,#repairtrace-review .rtp-fields,#repairtrace-review .rtp-json {grid-template-columns:1fr}#repairtrace-review .rtp-hero {padding:23px;grid-template-columns:1fr}#repairtrace-review .rtp-hero-symbol {display:none}#repairtrace-review .rtp-money-grid {grid-template-columns:1fr}#repairtrace-review .rtp-panel {padding:16px}#repairtrace-review .rtp-actor {width:100%}#repairtrace-review #rtp-actor {width:100%}}
+@media(max-width:440px) {#repairtrace-review .rtp-stage-summary {gap:12px}#repairtrace-review .rtp-stage-summary strong {font-size:28px}#repairtrace-review .rtp-home-heading {align-items:flex-start;flex-direction:column}#repairtrace-review .rtp-device-dates {grid-template-columns:1fr}}
+@media(pointer:coarse) {#repairtrace-review button {min-height:44px}#repairtrace-review input,#repairtrace-review textarea,#repairtrace-review select {font-size:16px;min-height:44px}}
+@media(prefers-reduced-motion:reduce) {#repairtrace-review * {transition:none!important}}
+
+#repairtrace-review .rtp-record-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#repairtrace-review .rtp-record-card {display:grid;grid-template-columns:44px minmax(0,1fr) 18px;align-items:center;gap:14px}
+#repairtrace-review .rtp-record-card,#repairtrace-review .rtp-record-visit {text-align:left;background:#242428;border:1px solid var(--rp-line);border-radius:14px;padding:22px;color:var(--rp-ink);font:inherit;transition:border-color .15s,background .15s,transform .15s}
+#repairtrace-review .rtp-record-card:hover,#repairtrace-review .rtp-record-visit:hover {background:#242428;border-color:#414149;transform:translateY(-2px)}
+#repairtrace-review .rtp-record-avatar {width:44px;height:44px;display:grid;place-items:center;background:#29292f;border-radius:12px;color:#b4b4c0;flex-shrink:0}
+#repairtrace-review .rtp-record-person {display:grid;gap:7px;min-width:0}
+#repairtrace-review .rtp-record-person strong {font-size:17px}
+#repairtrace-review .rtp-record-person small {font-size:12px;color:var(--rp-sub)}
+#repairtrace-review .rtp-record-card-footer {display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:17px;border-top:1px solid var(--rp-line);font-size:12px;margin-top:16px}
+#repairtrace-review .rtp-record-card > .rtp-record-card-footer {grid-column:1/-1;width:100%;color:var(--rp-sub);margin-top:0}
+#repairtrace-review .rtp-actions:has([data-record-back]) {margin-bottom:24px}
+#repairtrace-review .rtp-record-profile {display:flex;align-items:center;gap:18px;background:#242428;padding:26px;border:1px solid var(--rp-line);border-radius:14px}
+#repairtrace-review .rtp-record-profile small,#repairtrace-review .rtp-record-profile p {color:var(--rp-sub);font-size:12px}
+#repairtrace-review .rtp-record-profile h2 {font-size:23px;margin:5px 0}
+#repairtrace-review .rtp-profile-count {margin-left:auto;text-align:center;font-size:28px}
+#repairtrace-review .rtp-profile-count small {display:block;font-size:11px;margin-top:4px}
+#repairtrace-review .rtp-record-devices,#repairtrace-review .rtp-record-visits {margin-top:26px}
+#repairtrace-review .rtp-record-devices h2,#repairtrace-review .rtp-record-visits h2 {margin-bottom:15px}
+#repairtrace-review .rtp-record-device {display:flex;align-items:start;gap:14px;background:#242428;padding:20px;border:1px solid var(--rp-line);border-radius:12px}
+#repairtrace-review .rtp-record-device > div {flex:1;min-width:0}
+#repairtrace-review .rtp-record-device small {display:block;color:var(--rp-sub);font-size:11px;margin-top:7px}
+#repairtrace-review .rtp-record-device dl,#repairtrace-review .rtp-source-card dl {display:grid;gap:16px;margin-top:18px}
+#repairtrace-review .rtp-record-device dl {grid-template-columns:1fr 1fr}
+#repairtrace-review .rtp-record-device dt,#repairtrace-review .rtp-source-card dt {font-size:11px;color:var(--rp-sub);margin-bottom:6px}
+#repairtrace-review .rtp-record-device dd,#repairtrace-review .rtp-source-card dd {margin:0;font-size:13px}
+#repairtrace-review .rtp-record-visit > strong {display:block;font-size:17px;margin-top:20px}
+#repairtrace-review .rtp-record-visit p {font-size:13px;color:var(--rp-sub);margin:10px 0;line-height:1.7}
+#repairtrace-review .rtp-provenance {margin-top:24px}
+#repairtrace-review .rtp-provenance-title {display:flex;align-items:center;gap:14px;margin-bottom:20px}
+#repairtrace-review .rtp-provenance-title p {color:var(--rp-sub);font-size:12px;margin-top:7px;line-height:1.6}
+#repairtrace-review #rtp-evidence {background:#242428;border:1px solid var(--rp-line);border-radius:14px;padding:24px}
+#repairtrace-review .rtp-decision-picker {max-width:340px;margin-bottom:22px}
+#repairtrace-review .rtp-record-verdict {display:flex;gap:14px;align-items:center;padding:20px;border-radius:12px;background:#20382d}
+#repairtrace-review .rtp-record-verdict.rtp-verdict-rejected {background:#402a2c}
+#repairtrace-review .rtp-record-verdict small {font-size:11px;display:block;margin-bottom:6px}
+#repairtrace-review .rtp-verdict-price {margin-left:auto;text-align:right}
+#repairtrace-review .rtp-verdict-price strong {font-size:26px}
+#repairtrace-review .rtp-record-explanation {padding:23px 0}
+#repairtrace-review .rtp-record-explanation p {line-height:1.8;font-size:14px;margin-top:10px}
+#repairtrace-review .rtp-rule-chips {display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#repairtrace-review .rtp-rule-chips span {display:flex;align-items:center;gap:7px;padding:8px 11px;background:#242428;border-radius:7px;font-size:12px}
+#repairtrace-review .rtp-evidence-path {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px}
+#repairtrace-review .rtp-evidence-path > div {padding:15px;border-left:3px solid #414149;background:#242428;border-radius:0 9px 9px 0;overflow-wrap:anywhere}
+#repairtrace-review .rtp-evidence-path small {display:block;color:var(--rp-sub);font-size:11px;margin-bottom:9px}
+#repairtrace-review .rtp-evidence-path strong {font-size:13px;line-height:1.6}
+#repairtrace-review .rtp-source-card {padding:20px;background:#242428;border:1px solid var(--rp-line);border-radius:12px;margin-bottom:20px;min-width:0}
+#repairtrace-review .rtp-source-card h3 {display:flex;gap:9px;align-items:center;margin-bottom:18px}
+#repairtrace-review .rtp-source-card p {font-size:13px;line-height:1.8;margin-top:15px}
+#repairtrace-review .rtp-record-events {margin-top:25px}
+#repairtrace-review .rtp-record-events > details {background:#242428;border:1px solid var(--rp-line);border-radius:12px;padding:18px;margin-top:14px}
+@media(max-width:680px) {#repairtrace-review .rtp-record-grid,#repairtrace-review .rtp-evidence-path {grid-template-columns:1fr}#repairtrace-review .rtp-record-verdict {flex-wrap:wrap}#repairtrace-review .rtp-verdict-price {margin-left:0;text-align:left;width:100%}#repairtrace-review #rtp-evidence {padding:16px}}
+
+
+#repairtrace-review .rtp-decision-picker {max-width:none;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:18px;padding-bottom:22px;border-bottom:1px solid var(--rp-line);font-size:15px;margin-bottom:22px}
+#repairtrace-review .rtp-saved-inputs .rtp-draft-line > span:first-child,#repairtrace-review .rtp-selected-costs .rtp-draft-line > span:first-child {display:grid;gap:7px}
+#repairtrace-review .rtp-saved-inputs .rtp-draft-line small,#repairtrace-review .rtp-selected-costs .rtp-draft-line small {display:block;font-size:11px;color:var(--rp-sub)}
+#repairtrace-review .rtp-decision-picker select {width:min(100%,320px);margin:0;font-size:13px}
+#repairtrace-review .rtp-selected-heading {display:flex;align-items:center;justify-content:space-between;margin-bottom:17px;font-size:14px}
+#repairtrace-review .rtp-revision-columns {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+#repairtrace-review .rtp-revision-columns h3,#repairtrace-review .rtp-saved-inputs h3 {display:flex;align-items:center;gap:9px;font-size:16px}
+#repairtrace-review .rtp-proof-facts {display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:15px;border-radius:9px;background:#242428}
+#repairtrace-review .rtp-proof-facts small,#repairtrace-review .rtp-proof-reason small,#repairtrace-review .rtp-proof-notes small {display:block;font-size:11px;color:var(--rp-sub);margin-bottom:8px}
+#repairtrace-review .rtp-proof-facts strong {font-size:13px}
+#repairtrace-review .rtp-proof-reason,#repairtrace-review .rtp-proof-notes {padding-top:20px}
+#repairtrace-review .rtp-proof-reason p,#repairtrace-review .rtp-proof-notes p {font-size:13px;line-height:1.9}
+#repairtrace-review .rtp-proof-author {display:flex;align-items:center;gap:12px;border-top:1px solid var(--rp-line);margin-top:22px;padding-top:18px}
+#repairtrace-review .rtp-proof-author strong {display:block;font-size:13px}
+#repairtrace-review .rtp-proof-author small {display:block;font-size:11px;color:var(--rp-sub);margin-top:6px}
+#repairtrace-review .rtp-proof-rule {display:inline-block;font-size:11px;color:var(--rp-sub);margin-top:18px}
+#repairtrace-review .rtp-final-outcome {margin-top:26px;background:#242428;border:1px solid var(--rp-line);border-radius:14px;overflow:hidden}
+#repairtrace-review .rtp-final-body {display:flex;gap:16px;align-items:center;padding:24px}
+#repairtrace-review .rtp-final-body small {display:block;font-size:11px;color:var(--rp-sub);margin-bottom:8px}
+#repairtrace-review .rtp-final-body strong {display:block;font-size:19px}
+#repairtrace-review .rtp-final-charge {margin-left:auto;text-align:right}
+#repairtrace-review .rtp-final-charge strong {font-size:25px}
+#repairtrace-review .rtp-derivation {list-style:none;counter-reset:derive;margin:0;padding:22px;display:grid;gap:24px}
+#repairtrace-review .rtp-derivation li {counter-increment:derive;position:relative;padding-left:40px;display:grid;gap:7px}
+#repairtrace-review .rtp-derivation li:before {content:counter(derive);position:absolute;left:0;top:0;width:27px;height:27px;display:grid;place-items:center;background:#433025;color:#f5b077;border-radius:8px;font-size:12px}
+#repairtrace-review .rtp-derivation small {font-size:11px;color:var(--rp-sub)}
+#repairtrace-review .rtp-derivation strong {font-size:14px}
+#repairtrace-review .rtp-derivation span {font-size:12px;line-height:1.8;color:var(--rp-sub)}
+#repairtrace-review .rtp-record-filter > summary {display:flex;align-items:center;gap:9px;list-style:none;font-size:13px}
+#repairtrace-review .rtp-record-filter > summary::-webkit-details-marker {display:none}
+#repairtrace-review .rtp-event-timeline {display:grid;gap:14px;margin-top:20px}
+#repairtrace-review .rtp-business-event {padding:0;margin:0;border:1px solid var(--rp-line);border-radius:12px;overflow:hidden}
+#repairtrace-review .rtp-business-event > summary {display:flex;gap:13px;align-items:center;padding:18px;list-style:none}
+#repairtrace-review .rtp-business-event > summary::-webkit-details-marker {display:none}
+#repairtrace-review .rtp-business-event > summary strong {display:block;font-size:14px}
+#repairtrace-review .rtp-business-event > summary small {display:block;font-size:11px;color:var(--rp-sub);margin-top:7px;line-height:1.7}
+#repairtrace-review .rtp-event-count {margin-left:auto;white-space:nowrap;font-size:11px;color:var(--rp-sub)}
+#repairtrace-review .rtp-business-event-body {padding:0 20px 20px}
+#repairtrace-review .rtp-change-group {margin-top:16px;border:1px solid var(--rp-line);border-radius:10px;overflow:hidden}
+#repairtrace-review .rtp-change-title {display:flex;justify-content:space-between;align-items:center;padding:15px;background:#242428}
+#repairtrace-review .rtp-change-title h3 {font-size:14px;text-transform:capitalize}
+#repairtrace-review .rtp-field-change {display:grid;grid-template-columns:minmax(100px,1fr) 1fr 20px 1fr;gap:12px;align-items:center;padding:15px;border-top:1px solid var(--rp-line);font-size:12px;overflow-wrap:anywhere}
+#repairtrace-review .rtp-field-change > span:first-child {text-transform:capitalize}
+#repairtrace-review .rtp-field-change small {display:block;color:var(--rp-sub);font-size:11px;margin-bottom:7px}
+#repairtrace-review .rtp-field-change strong {font-size:13px}
+#repairtrace-review .rtp-change-direction {color:#b4b4c0}
+#repairtrace-review .rtp-raw-source {margin:0;padding:14px 15px;border:0;border-top:1px solid var(--rp-line);border-radius:0;font-size:11px;color:var(--rp-sub)}
+@media(max-width:780px) {#repairtrace-review .rtp-revision-columns {grid-template-columns:1fr}#repairtrace-review .rtp-decision-picker {align-items:start;flex-direction:column}#repairtrace-review .rtp-final-body {flex-wrap:wrap}#repairtrace-review .rtp-final-charge {margin-left:0;text-align:left;width:100%}#repairtrace-review .rtp-field-change {grid-template-columns:1fr 20px 1fr}#repairtrace-review .rtp-field-change > span:first-child {grid-column:1/-1}#repairtrace-review .rtp-event-count {display:none}}
+
+
+#repairtrace-review .rtp-draft-line > span:first-child {flex:1;min-width:140px;display:grid;gap:8px}
+#repairtrace-review .rtp-draft-line > strong {margin-left:auto;text-align:right;white-space:nowrap;font-size:14px}
+#repairtrace-review .rtp-draft-line > span:first-child > strong {font-size:14px;line-height:1.6}
+#repairtrace-review .rtp-draft-line small {line-height:1.8}
+#repairtrace-review .rtp-decision-picker {display:grid;grid-template-columns:1fr;justify-items:start;gap:10px;background:#242428;border:1px solid var(--rp-line);border-radius:10px;padding:17px 18px;font-size:12px;color:var(--rp-sub)}
+#repairtrace-review .rtp-decision-picker select {width:100%;max-width:420px;font-size:14px;color:var(--rp-ink);background:#242428}
+#repairtrace-review select {line-height:1.6;min-height:43px}
+#repairtrace-review select option {padding:11px 14px;line-height:1.6;font-size:13px;color:var(--rp-ink);background:#242428}
+@supports (appearance:base-select) {
+ #repairtrace-review select,#repairtrace-review select::picker(select) {appearance:base-select}
+ #repairtrace-review select {display:flex;align-items:center;justify-content:space-between;gap:14px}
+ #repairtrace-review select::picker(select) {border:1px solid #414149;border-radius:11px;padding:6px;background:#242428;box-shadow:0 10px 28px #17325720;max-height:300px;overflow-y:auto}
+ #repairtrace-review select option {border-radius:7px;margin:2px 0;white-space:normal}
+ #repairtrace-review select option:hover {background:#242428;color:#f2f2f3}
+ #repairtrace-review select option:checked {background:#433025;color:#f5b077;font-weight:500}
+ #repairtrace-review select option::checkmark {color:#f5b077}
+}
+
+
+#repairtrace-review {--rp-bg:#18181b;--rp-surface:#242428;--rp-ink:#f2f2f3;--rp-sub:#b4b4c0;--rp-line:#3b3b43;--rp-tint:#2c2c33;--rp-accent:#ea7425;--rp-onaccent:#18181b;--rp-error:#f1aaa4;color-scheme:dark}
+#repairtrace-review .rtp-sidebar {background:#111113;color:#f2f2f3}
+#repairtrace-review .rtp-topbar {background:#202024}
+#repairtrace-review .rtp-nav-button {color:#d8d8df}
+#repairtrace-review .rtp-nav-button:hover {background:#2c2c32;color:#fff}
+#repairtrace-review .rtp-nav-button[aria-current="page"],#repairtrace-review .rtp-nav-button[aria-current="page"]:hover {background:#423025;color:#ffbb8b;box-shadow:inset 3px 0 #ea7425}
+#repairtrace-review .rtp-mark {background:linear-gradient(140deg,#ffb461,#f5832d);color:#18181b}
+#repairtrace-review .rtp-button.primary,#repairtrace-review .rtp-estimate-save {background:#ea7425;color:#18181b;border-color:#ea7425}
+#repairtrace-review .rtp-button.primary:hover,#repairtrace-review .rtp-estimate-save:hover {background:#f68b40}
+#repairtrace-review .rtp-tab[aria-selected="true"] {background:#ea7425;color:#18181b}
+#repairtrace-review input,#repairtrace-review textarea,#repairtrace-review select {background:#202024;color:#f2f2f3;border-color:#494951}
+#repairtrace-review input::placeholder,#repairtrace-review textarea::placeholder {color:#a3a3b1}
+#repairtrace-review .rtp-actor {background:#29292f;color:#c9c9d3;border-color:#414149}
+#repairtrace-review .rtp-catalog-card[aria-pressed="true"],#repairtrace-review select option:checked {background:#423025;color:#ffc599}
+#repairtrace-review .rtp-catalog-part-icon,#repairtrace-review .rtp-device-icon,#repairtrace-review .rtp-record-avatar,#repairtrace-review .rtp-history-avatar {background:#30323c;color:#acc4f1}
+#repairtrace-review .rtp-badge.rtp-stage-inspection {background:#293246;color:#b4cdf8}
+#repairtrace-review .rtp-badge.rtp-stage-estimate {background:#433025;color:#ffc091}
+#repairtrace-review .rtp-badge.rtp-stage-evaluated,#repairtrace-review .rtp-verdict-approved {background:#20382d;color:#9adbb6}
+#repairtrace-review .rtp-verdict-rejected {background:#402a2c;color:#f1aaa4}
+
+#repairtrace-review {--rp-surface:#2b2b31;--rp-line:#50505c}
+#repairtrace-review .rtp-provenance > .rtp-tabs {margin-bottom:22px}
+#repairtrace-review .rtp-panel,#repairtrace-review .rtp-repair-banner,#repairtrace-review .rtp-estimate-panel,#repairtrace-review .rtp-record-card,#repairtrace-review .rtp-record-profile,#repairtrace-review .rtp-record-device,#repairtrace-review .rtp-record-visit,#repairtrace-review .rtp-repair-result,#repairtrace-review .rtp-catalog-card,#repairtrace-review .rtp-final-outcome,#repairtrace-review .rtp-source-card,#repairtrace-review .rtp-catalog-event {background:#2b2b31;border-color:#50505c}
+#repairtrace-review #rtp-evidence {background:#222226;border-color:#50505c}
+#repairtrace-review .rtp-estimate-heading,#repairtrace-review .rtp-change-title {background:#32323b;border-bottom-color:#50505c}
+#repairtrace-review th {background:#383842;color:#eeeeF4;border-color:#555562}
+#repairtrace-review td {background:#29292f;border-color:#494953}
+#repairtrace-review tbody tr:nth-child(even) td {background:#303037}
+#repairtrace-review .rtp-record-card:hover,#repairtrace-review .rtp-record-visit:hover,#repairtrace-review .rtp-repair-result:hover,#repairtrace-review .rtp-catalog-card:hover {background:#34343d;border-color:#8c7666}
+
+
+#repairtrace-review .rtp-panel,#repairtrace-review .rtp-repair-banner,#repairtrace-review .rtp-estimate-panel,#repairtrace-review .rtp-record-card,#repairtrace-review .rtp-record-profile,#repairtrace-review .rtp-record-device,#repairtrace-review .rtp-record-visit,#repairtrace-review .rtp-repair-result,#repairtrace-review .rtp-catalog-card,#repairtrace-review .rtp-final-outcome,#repairtrace-review .rtp-source-card,#repairtrace-review .rtp-catalog-event {background:#214b47;border-color:#527c75}
+#repairtrace-review .rtp-estimate-heading {background:#2b5a54;border-bottom-color:#527c75}
+#repairtrace-review .rtp-record-card:hover,#repairtrace-review .rtp-record-visit:hover,#repairtrace-review .rtp-repair-result:hover,#repairtrace-review .rtp-catalog-card:hover {background:#2d6059;border-color:#82b1a5}
+#repairtrace-review .rtp-banner-info,#repairtrace-review .rtp-record-card-footer,#repairtrace-review .rtp-repair-details,#repairtrace-review .rtp-draft-line {border-color:#527c75}
+#repairtrace-review .rtp-repair-model,#repairtrace-review .rtp-record-person small,#repairtrace-review .rtp-catalog-part-name small,#repairtrace-review .rtp-catalog-part-price small {color:#c0d7d1}
+
+#repairtrace-review .rtp-panel,#repairtrace-review .rtp-repair-banner,#repairtrace-review .rtp-estimate-panel,#repairtrace-review .rtp-record-card,#repairtrace-review .rtp-record-profile,#repairtrace-review .rtp-record-device,#repairtrace-review .rtp-record-visit,#repairtrace-review .rtp-repair-result,#repairtrace-review .rtp-catalog-card,#repairtrace-review .rtp-final-outcome,#repairtrace-review .rtp-source-card,#repairtrace-review .rtp-catalog-event {background:#263e60;border-color:#607c9e;color:#f5f8ff}
+#repairtrace-review .rtp-estimate-heading {background:#304e76;border-bottom-color:#607c9e}
+#repairtrace-review .rtp-record-card:hover,#repairtrace-review .rtp-record-visit:hover,#repairtrace-review .rtp-repair-result:hover,#repairtrace-review .rtp-catalog-card:hover {background:#345780;border-color:#9bbde4}
+#repairtrace-review .rtp-banner-info,#repairtrace-review .rtp-record-card-footer,#repairtrace-review .rtp-repair-details,#repairtrace-review .rtp-draft-line {border-color:#607c9e}
+#repairtrace-review .rtp-panel,#repairtrace-review .rtp-repair-banner,#repairtrace-review .rtp-estimate-panel,#repairtrace-review .rtp-record-card,#repairtrace-review .rtp-record-profile,#repairtrace-review .rtp-record-device,#repairtrace-review .rtp-record-visit,#repairtrace-review .rtp-repair-result,#repairtrace-review .rtp-catalog-card,#repairtrace-review .rtp-final-outcome,#repairtrace-review .rtp-source-card,#repairtrace-review .rtp-catalog-event {--rp-sub:#d1dff2;--rp-line:#607c9e;--rp-ink:#f5f8ff}
+#repairtrace-review .rtp-repair-model,#repairtrace-review .rtp-record-person small,#repairtrace-review .rtp-catalog-part-name small,#repairtrace-review .rtp-catalog-part-price small,#repairtrace-review .rtp-repair-fault-label,#repairtrace-review .rtp-repair-detail-label {color:#d1dff2}
+#repairtrace-review th {background:#345478;color:#f5f8ff;border-color:#607c9e}
+#repairtrace-review td {background:#263e60;color:#f5f8ff;border-color:#607c9e}
+#repairtrace-review tbody tr:nth-child(even) td {background:#2d486b}
+
+#repairtrace-review .rtp-repair-result {--rp-sub:#edf3ff;color:#fff}
+#repairtrace-review .rtp-repair-name {font-size:19px;font-weight:650;color:#fff}
+#repairtrace-review .rtp-repair-model {font-size:14px;color:#f1f5ff}
+#repairtrace-review .rtp-repair-fault {font-size:14px;line-height:1.8;color:#fff}
+#repairtrace-review .rtp-repair-fault-label,#repairtrace-review .rtp-repair-detail-label {font-size:12px;color:#e4edfc;letter-spacing:.2px}
+#repairtrace-review .rtp-repair-detail {font-size:13px;color:#fff}
+#repairtrace-review .rtp-ticket {font-size:12px;color:#edf3ff}
+#repairtrace-review .rtp-repair-result .rtp-badge {font-size:12px;padding:5px 10px;font-weight:600}
+#repairtrace-review .rtp-repair-result .rtp-verdict-rejected {background:#582b32;color:#ffd2d3;border:1px solid #b86672}
+#repairtrace-review .rtp-repair-result .rtp-verdict-approved {background:#214b36;color:#c1f4d5;border:1px solid #5c9f78}
+#repairtrace-review .rtp-record-person small,#repairtrace-review .rtp-catalog-part-name small,#repairtrace-review .rtp-catalog-part-price small {font-size:12px;color:#edf3ff}
+
+#repairtrace-review .rtp-decision-heading {padding:20px;border-bottom:1px solid #ffffff26}
+#repairtrace-review .rtp-decision-heading small {font-size:12px;color:var(--decision-ink);opacity:1;margin-bottom:6px}
+#repairtrace-review .rtp-decision-heading h3 {font-size:22px;color:#fff;letter-spacing:.1px}
+#repairtrace-review .rtp-decision-status-icon {color:var(--decision-ink)}
+#repairtrace-review .rtp-decision-charge {background:#1c2028;padding:22px 20px;gap:12px;border-bottom:1px solid #596473;align-items:flex-start;flex-direction:column}
+#repairtrace-review .rtp-decision-charge > span {font-size:13px;font-weight:500;color:#f1f5ff}
+#repairtrace-review .rtp-decision-charge strong {font-size:30px;color:var(--decision-ink);letter-spacing:-.4px}
+#repairtrace-review .rtp-decision-explanation {font-size:13px;color:#f1f5ff;padding:20px;line-height:1.9}
+#repairtrace-review .rtp-decision-notes {background:#30333b;border:1px solid #505763}
+#repairtrace-review .rtp-decision-notes > span {color:#dce6f4;font-size:12px}
+
+#repairtrace-review .rtp-estimate-heading {background:#101114;border-bottom-color:#607c9e}
+#repairtrace-review select option:hover {background:#594130!important;color:#ffe0c3!important}
+#repairtrace-review select:hover,#repairtrace-review input:hover,#repairtrace-review textarea:hover {border-color:#e6a879}
+#repairtrace-review details > summary:hover {filter:brightness(1.12)}
+#repairtrace-review .rtp-home-list {display:grid;gap:12px;margin-top:18px}
+#repairtrace-review .rtp-home-row {display:grid;grid-template-columns:90px minmax(160px,1fr) auto minmax(150px,auto) 18px;align-items:center;gap:18px;width:100%;padding:20px;background:#263e60;border:1px solid #607c9e;border-radius:12px;text-align:left;color:#fff;font:inherit;transition:background .15s,border-color .15s}
+#repairtrace-review .rtp-home-row:hover {background:#345780;border-color:#a9c8ee}
+#repairtrace-review .rtp-home-ticket {font-size:12px;color:#edf3ff}
+#repairtrace-review .rtp-home-person {display:grid;gap:6px}
+#repairtrace-review .rtp-home-person strong {font-size:16px}
+#repairtrace-review .rtp-home-person small {font-size:13px;color:#edf3ff}
+#repairtrace-review .rtp-home-amount {font-size:14px;font-weight:500;text-align:right}
+@media(max-width:720px) {#repairtrace-review .rtp-home-row {grid-template-columns:1fr auto;gap:12px}#repairtrace-review .rtp-home-ticket {grid-column:1}#repairtrace-review .rtp-home-person {grid-column:1;grid-row:2}#repairtrace-review .rtp-home-row .rtp-badge {grid-column:2;grid-row:1}#repairtrace-review .rtp-home-amount {grid-column:2;grid-row:2}#repairtrace-review .rtp-home-row > svg {display:none}}
+
+
+/* Unified charcoal theme: shared surfaces, readable text, and consistent states. */
+#repairtrace-review{color-scheme:dark;color:#f4f6fb;background:#18181b;--rp-bg:#18181b;--rp-surface:#222226;--rp-ink:#f4f6fb;--rp-sub:#c1c7d2;--rp-line:#41434a;--rp-tint:#2b3543;--rp-accent:#eb7628;--rp-onaccent:#171717;--rp-error:#ff9288}
+#repairtrace-review .rtp-shell{background:#18181b;border-color:#41434a}
+#repairtrace-review .rtp-sidebar{background:#111113;color:#f4f6fb;border-color:#303136}
+#repairtrace-review .rtp-side-label{color:#b7beca}
+#repairtrace-review .rtp-nav-button{color:#e7eaf0}
+#repairtrace-review .rtp-nav-button:hover{background:#292a2f;color:#fff;border-color:#45474f}
+#repairtrace-review .rtp-nav-button[aria-current="page"],#repairtrace-review .rtp-nav-button[aria-current="page"]:hover{background:#3a2a20;color:#ffb47b;box-shadow:inset 3px 0 #eb7628}
+#repairtrace-review .rtp-topbar{background:#111113;color:#fff;border-color:#41434a}
+#repairtrace-review .rtp-topbar h1,#repairtrace-review .rtp-topbar h2,#repairtrace-review .rtp-panel h2,#repairtrace-review .rtp-panel h3{color:#fff}
+#repairtrace-review .rtp-mark{background:#f28a32;color:#171717;box-shadow:none}
+#repairtrace-review .rtp-brand-trace{color:#f1a66f}
+#repairtrace-review .rtp-panel,#repairtrace-review .rtp-repair-banner,#repairtrace-review .rtp-estimate-panel,#repairtrace-review .rtp-record-card,#repairtrace-review .rtp-record-profile,#repairtrace-review .rtp-record-device,#repairtrace-review .rtp-record-visit,#repairtrace-review .rtp-repair-result,#repairtrace-review .rtp-catalog-card,#repairtrace-review .rtp-final-outcome,#repairtrace-review .rtp-source-card,#repairtrace-review .rtp-catalog-event,#repairtrace-review #rtp-evidence,#repairtrace-review .rtp-receipt{background:#24262b;color:#f4f6fb;border-color:#4b4f58;--rp-ink:#f4f6fb;--rp-sub:#c1c7d2;--rp-line:#454951;--rp-tint:#303640}
+#repairtrace-review .rtp-repair-result,#repairtrace-review .rtp-home-row,#repairtrace-review .rtp-customer-result{background:#293b54;color:#f7f9fd;border:1px solid #5c7698}
+#repairtrace-review .rtp-repair-result:hover,#repairtrace-review .rtp-home-row:hover,#repairtrace-review .rtp-record-card:hover,#repairtrace-review .rtp-record-visit:hover,#repairtrace-review .rtp-catalog-card:hover,#repairtrace-review .rtp-customer-result:hover{background:#354d6c!important;color:#fff!important;border-color:#91afd5!important;box-shadow:0 5px 16px #0005}
+#repairtrace-review .rtp-catalog-card[aria-pressed="true"]{background:#3b5578;color:#fff;border-color:#a5c1e3}
+#repairtrace-review .rtp-repair-name,#repairtrace-review .rtp-repair-model,#repairtrace-review .rtp-repair-fault,#repairtrace-review .rtp-repair-detail,#repairtrace-review .rtp-ticket,#repairtrace-review .rtp-home-ticket,#repairtrace-review .rtp-home-person small,#repairtrace-review .rtp-form-section h2{color:#f4f6fb}
+#repairtrace-review .rtp-repair-fault-label,#repairtrace-review .rtp-repair-detail-label,#repairtrace-review .rtp-record-person small,#repairtrace-review .rtp-catalog-part-name small,#repairtrace-review .rtp-catalog-part-price small,#repairtrace-review .rtp-sub{color:#c1c7d2}
+#repairtrace-review .rtp-estimate-heading,#repairtrace-review .rtp-change-title{background:#111113;color:#fff;border-color:#41434a}
+#repairtrace-review th{background:#303640;color:#edf2fa;border-color:#4b4f58}
+#repairtrace-review td,#repairtrace-review tbody tr:nth-child(even) td{background:#24262b;color:#edf2fa;border-color:#41434a}
+#repairtrace-review tbody tr:nth-child(even) td{background:#292b30}
+#repairtrace-review input,#repairtrace-review textarea,#repairtrace-review select,#repairtrace-review .rtp-decision-picker,#repairtrace-review .rtp-decision-picker select,#repairtrace-review .rtp-catalog-search{background:#1b1c20;color:#f4f6fb;border-color:#555963}
+#repairtrace-review input::placeholder,#repairtrace-review textarea::placeholder{color:#aeb5c1}
+#repairtrace-review select option{background:#24262b;color:#f4f6fb}
+#repairtrace-review select:hover,#repairtrace-review input:hover,#repairtrace-review textarea:hover{border-color:#e99559}
+#repairtrace-review .rtp-catalog-search input{background:transparent;color:#f4f6fb;border:0}
+#repairtrace-review .rtp-actor{background:#30343c;color:#e9edf5;border-color:#535964}
+#repairtrace-review .rtp-actor[data-role="front-desk"]{background:#49301f;color:#ffc18f;border-color:#875a36}
+#repairtrace-review .rtp-actor[data-role="inspector"]{background:#263c57;color:#c2d9fb;border-color:#4e6c92}
+#repairtrace-review .rtp-actor[data-role="supervisor"]{background:#3d3152;color:#dfc9ff;border-color:#69518c}
+#repairtrace-review .rtp-actor[data-role="manager"]{background:#244536;color:#b8f0d1;border-color:#3c7458}
+#repairtrace-review .rtp-part-picker,#repairtrace-review .rtp-inspection-dates,#repairtrace-review .rtp-customer-summary,#repairtrace-review .rtp-device-dates>div,#repairtrace-review .rtp-decision-charge,#repairtrace-review .rtp-decision-notes{background:#2c3038;color:#edf2fa;border-color:#4b505a}
+#repairtrace-review .rtp-estimate-total{background:#151619;color:#fff;border:1px solid #44474e}
+#repairtrace-review .rtp-button{background:#292b30;color:#edf2fa;border-color:#535761}
+#repairtrace-review .rtp-button:hover{background:#3a3d44;color:#fff;border-color:#858b96}
+#repairtrace-review .rtp-button.primary,#repairtrace-review .rtp-estimate-save,#repairtrace-review .rtp-tab[aria-selected="true"]{background:#e66a1d;color:#fff;border-color:#e66a1d}
+#repairtrace-review .rtp-button.primary:hover,#repairtrace-review .rtp-estimate-save:hover,#repairtrace-review .rtp-tab[aria-selected="true"]:hover{background:#f18135;color:#171717;border-color:#f18135}
+#repairtrace-review .rtp-catalog-part-icon,#repairtrace-review .rtp-device-icon,#repairtrace-review .rtp-record-avatar,#repairtrace-review .rtp-history-avatar{background:#303b4d;color:#bcd5f6}
+#repairtrace-review .rtp-badge.rtp-stage-estimate{background:#49301f;color:#ffc18f}
+#repairtrace-review .rtp-badge.rtp-stage-inspection{background:#263c57;color:#c2d9fb}
+#repairtrace-review .rtp-badge.rtp-stage-evaluated,#repairtrace-review .rtp-verdict-approved{background:#244536;color:#b8f0d1}
+#repairtrace-review .rtp-verdict-rejected{background:#4a292b;color:#ffb4ad}
+#repairtrace-review .rtp-decision-approved{--decision-ink:#a6edc2;--decision-tint:#244536;--decision-icon:#315c46;border-color:#46775a}
+#repairtrace-review .rtp-decision-rejected{--decision-ink:#ffaaa2;--decision-tint:#48292c;--decision-icon:#603537;border-color:#805054}
+#repairtrace-review .rtp-decision-heading h3{color:var(--decision-ink)}
+#repairtrace-review .rtp-decision-charge>span,#repairtrace-review .rtp-decision-explanation{color:#edf2fa}
+#repairtrace-review .rtp-decision-notes>span{color:#d1d8e3}
+#repairtrace-review .rtp-decision-author>span{background:#303b4d;color:#c2d9fb}
+#repairtrace-review .rtp-button:focus-visible,#repairtrace-review input:focus-visible,#repairtrace-review textarea:focus-visible,#repairtrace-review select:focus-visible{outline-color:#ffad70}
+#repairtrace-review details>summary:hover{background:#30343b;color:#fff}
+@supports(appearance:base-select){#repairtrace-review select::picker(select){background:#24262b;color:#f4f6fb;border-color:#555963}#repairtrace-review select option:hover{background:#39404c;color:#fff}#repairtrace-review select option:checked{background:#49301f;color:#ffc18f}}

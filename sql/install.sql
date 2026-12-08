@@ -121,9 +121,9 @@ BEGIN
 END;
 /
 
-@@01_schema.sql
-@@02_audit.sql
-@@03_procedures.sql
+@@01_create_tables.sql
+@@02_audit_triggers.sql
+@@03_repair_procedures.sql
 
 
 /*
@@ -360,7 +360,7 @@ END;
     the initial database results before executing the demonstration
     script.
 
-    The 05_demo.sql file must be executed separately.
+    The 05_demo_workflow.sql file must be executed separately.
 */
 
 PROMPT
@@ -369,5 +369,5 @@ PROMPT    INSTALLATION COMPLETED SUCCESSFULLY
 PROMPT ================================================================
 PROMPT
 PROMPT Setup finished.
-PROMPT Capture the initial results before running 05_demo.sql.
+PROMPT Capture the initial results before running 05_demo_workflow.sql.
 PROMPT

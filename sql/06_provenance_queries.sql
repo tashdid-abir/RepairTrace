@@ -27,7 +27,7 @@ How to run:
 Requirements:
     - SQL*Plus must be installed.
     - install.sql must have been executed successfully.
-    - 05_demo.sql must have been executed successfully.
+    - 05_demo_workflow.sql must have been executed successfully.
 
 Note:
     Each query can also be executed independently.

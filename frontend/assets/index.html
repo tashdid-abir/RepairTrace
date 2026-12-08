@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__APP_NAME__</title><link rel="icon" href="/assets/logo.svg">
+<link rel="stylesheet" href="/assets/style.css"><style>html,body{margin:0;background:#18181b}body{padding:16px}button,select,summary{cursor:pointer}button:disabled{cursor:wait}#repairtrace-review{min-height:calc(100dvh - 32px)}.rtp-shell{min-height:calc(100dvh - 32px)}button,input,select,textarea{font-family:inherit}h1,h2,h3,p,dl{margin:0}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #f5ac73;outline-offset:3px}</style>
+<script defer src="/assets/lucide.min.js"></script><script defer src="/assets/app.js"></script></head><body><div id="repairtrace-review" aria-label="RepairTrace">
+  <div class="rtp-shell">
+    <aside class="rtp-sidebar">
+      <button class="rtp-brand" data-go="Home" aria-label="RepairTrace home"><span class="rtp-mark" aria-hidden="true"><i data-lucide="wrench"></i></span><span>Repair<span class="rtp-brand-trace">Trace</span></span></button>
+      <div class="rtp-side-label">WORKSPACE</div>
+      <nav aria-label="Workspace navigation" id="rtp-nav"></nav>
+    </aside>
+    <div class="rtp-workspace">
+      <header class="rtp-topbar">
+        <div id="rtp-location">Home</div>
+        <label class="rtp-actor">Acting staff member<select id="rtp-actor" aria-label="Acting staff member"></select></label>
+      </header>
+      <main id="rtp-main" aria-live="polite"></main>
+    </div>
+  </div>
+</div>
+</body></html>

@@ -33,9 +33,9 @@ How to run:
 
 Requirements:
     - SQL*Plus must be installed.
-    - 01_schema.sql must have been executed successfully.
-    - 02_audit.sql must have been executed successfully.
-    - 03_procedures.sql must have been executed successfully.
+    - 01_create_tables.sql must have been executed successfully.
+    - 02_audit_triggers.sql must have been executed successfully.
+    - 03_repair_procedures.sql must have been executed successfully.
     - The initial sample records must not already exist.
 
 Note:

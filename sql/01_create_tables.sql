@@ -7,7 +7,7 @@
     Create eleven tables, keys and constraints, and four lookup indexes.
 
     How to run in CMD / SQL*Plus:
-    @01_schema.sql
+    @01_create_tables.sql
 
     Requirements:
     Use an empty dedicated schema with CREATE TABLE, CREATE SEQUENCE,

@@ -8,7 +8,7 @@ Purpose:
     source evidence, estimate arithmetic, and the final demonstration results.
 
 How to run:
-    Run @07_validation.sql after install.sql and 05_demo.sql, once each.
+    Run @07_validate_database.sql after install.sql and 05_demo_workflow.sql, once each.
     Each check displays violating records. No rows is expected for every check.
     The final read-only PL/SQL block raises an error if any check has violations.
     A completion banner is printed only after those checks pass.

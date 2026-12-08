@@ -7,10 +7,10 @@
     Create eight public repair operations and three private helper procedures.
 
     How to run in CMD / SQL*Plus:
-    @03_procedures.sql
+    @03_repair_procedures.sql
 
     Requirements:
-    Execute 01_schema.sql and 02_audit.sql first.
+    Execute 01_create_tables.sql and 02_audit_triggers.sql first.
     Public business calls use an event and savepoint. Calls do not COMMIT.
     Audit rows share the business transaction and are rolled back with it.
 */

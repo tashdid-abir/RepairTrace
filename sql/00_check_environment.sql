@@ -7,7 +7,7 @@
     Show the version, schema/container, privileges, and existing project objects.
 
     How to run in CMD / SQL*Plus:
-    @00_environment.sql
+    @00_check_environment.sql
 
     Expected before first installation:
     Oracle 19c or newer, a dedicated schema, and no project objects.
