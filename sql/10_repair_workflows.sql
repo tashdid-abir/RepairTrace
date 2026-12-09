@@ -1,17 +1,45 @@
 /*
 ==============================================================================
-    REPAIRTRACE WORKFLOW UPGRADE — RUN AS REPAIR_PROJECT IN XEPDB1
+    REPAIR WORKFLOW INSTALLATION
 ==============================================================================
-    Adds immutable estimates, workflow queues, customer auditing, and staff
-    roles. Preserves the existing core tables, decisions, and audit records.
-    DDL commits automatically. Run once after the existing database setup.
-    Reapplication fills only missing imported evidence; it does not reset jobs.
+
+    Purpose:
+    Add saved estimates, estimate parts, repair queues, staff roles,
+    and shared authorization/workflow packages. Import existing
+    decision evidence without inventing supervisor attribution.
+
+    How to run in CMD / SQL*Plus:
+    @10_repair_workflows.sql
+
+    Requirements:
+    Run as REPAIR_PROJECT in XEPDB1 after the core installation.
+    The sibling audit-trigger script is included automatically before
+    the evidence import. DDL commits automatically; the import commits
+    its changes. Business operations leave the final commit to callers.
 */
+
+
+/*
+==============================================================================
+    EXECUTION CONFIGURATION
+==============================================================================
+*/
+
 WHENEVER OSERROR EXIT FAILURE ROLLBACK
 WHENEVER SQLERROR EXIT FAILURE ROLLBACK
 SET DEFINE OFF
 SET SERVEROUTPUT ON
 SET SQLBLANKLINES ON
+
+
+/*
+==============================================================================
+    INSTALLATION PREFLIGHT
+==============================================================================
+
+    Verify the owner, database container, and creation privileges
+    before installing objects.
+*/
 
 DECLARE
   v_count NUMBER;
@@ -27,7 +55,15 @@ BEGIN
 END;
 /
 
-/* 01. NEW TABLES — EXISTING BUSINESS TABLES ARE NOT RECREATED */
+/*
+==============================================================================
+    01. NEW TABLES — EXISTING BUSINESS TABLES ARE NOT RECREATED
+==============================================================================
+
+    Create missing extension tables only. Saved estimates and parts
+    preserve preparation-time quantities, prices, and labor costs.
+*/
+
 DECLARE
   v_count NUMBER;
 BEGIN
@@ -82,7 +118,15 @@ BEGIN
 END;
 /
 
-/* 02. DEMONSTRATION STAFF — RETAIN THE ORIGINAL IDS AND NAMES */
+/*
+==============================================================================
+    02. DEMONSTRATION STAFF — RETAIN THE ORIGINAL IDS AND NAMES
+==============================================================================
+
+    Set supported roles and add missing staff while retaining
+    existing staff IDs and names.
+*/
+
 MERGE INTO staff s USING (
     SELECT 1 staff_id,'Sadia Ahmed' staff_name,'FRONT_DESK' staff_role FROM dual
     UNION ALL SELECT 2,'Tanvir Islam','INSPECTOR' FROM dual
@@ -95,9 +139,26 @@ WHEN MATCHED THEN UPDATE SET s.staff_role=n.staff_role
 WHEN NOT MATCHED THEN INSERT(staff_id,staff_name,staff_role)
 VALUES(n.staff_id,n.staff_name,n.staff_role);
 
+/*
+==============================================================================
+    TRIGGER INSTALLATION
+==============================================================================
+
+    Install guards and audit triggers before the evidence import.
+*/
+
 @@10_workflow_audit_triggers.sql
 
-/* 03. IMPORT EXISTING DECISION INPUTS WITHOUT INVENTING A SUPERVISOR */
+/*
+==============================================================================
+    03. IMPORT EXISTING DECISION INPUTS WITHOUT INVENTING A SUPERVISOR
+==============================================================================
+
+    Import missing decision-time costs and part snapshots. Keep
+    source claim references and leave unknown preparation staff NULL.
+    Commit the import together with its audit evidence.
+*/
+
 DECLARE
   v_missing NUMBER;
   v_estimate NUMBER;
@@ -138,25 +199,63 @@ EXCEPTION
 END;
 /
 
-/* 04. AUTHORIZATION — SESSION_USER IS THE RESTRICTED ORACLE ACCOUNT */
+/*
+==============================================================================
+    04. AUTHORIZATION — SESSION_USER IS THE RESTRICTED ORACLE ACCOUNT
+==============================================================================
+
+    Install shared actor and repair-stage permission checks.
+*/
+
+/*
+==============================================================================
+    PACKAGE SPECIFICATION : REPAIR_ACCESS
+==============================================================================
+
+    Authorize staff/session identity and repair-stage access.
+*/
+
 CREATE OR REPLACE PACKAGE repair_access AUTHID DEFINER
 AS
+
  PROCEDURE require_actor(
-   p_actor IN  NUMBER,
-   p_role  IN  VARCHAR2
+   p_actor  IN  NUMBER,
+   p_role   IN  VARCHAR2
  );
+
  PROCEDURE require_job(
-   p_actor IN  NUMBER,
-   p_role  IN  VARCHAR2,
-   p_job   IN  NUMBER
+   p_actor  IN  NUMBER,
+   p_role   IN  VARCHAR2,
+   p_job    IN  NUMBER
  );
 END repair_access;
 /
+
+
+/*
+==============================================================================
+    PACKAGE BODY : REPAIR_ACCESS
+==============================================================================
+
+    Authorize staff/session identity and repair-stage access.
+*/
+
 CREATE OR REPLACE PACKAGE BODY repair_access
 AS
+
+
+ /*
+ ==============================================================================
+     PROCEDURE : 01 - REQUIRE ACTOR
+ ==============================================================================
+
+     Validate the staff role against the restricted Oracle session
+     account, including the supported Manager session.
+ */
+
  PROCEDURE require_actor(
-   p_actor IN  NUMBER,
-   p_role  IN  VARCHAR2
+   p_actor  IN  NUMBER,
+   p_role   IN  VARCHAR2
  )
  IS
    v_role staff.staff_role%TYPE;
@@ -171,10 +270,20 @@ AS
 		RAISE_APPLICATION_ERROR(-20301,'Unknown acting staff member.');
  END;
 
+
+ /*
+ ==============================================================================
+     PROCEDURE : 02 - REQUIRE JOB
+ ==============================================================================
+
+     Check actor permission and repair-stage access. Report
+     unknown or inaccessible repairs.
+ */
+
  PROCEDURE require_job(
-   p_actor IN  NUMBER,
-   p_role  IN  VARCHAR2,
-   p_job   IN  NUMBER
+   p_actor  IN  NUMBER,
+   p_role   IN  VARCHAR2,
+   p_job    IN  NUMBER
  )
  IS
    v_stage repair_workflow.stage%TYPE;
@@ -198,63 +307,106 @@ AS
 END repair_access;
 /
 
-/* 05. ATOMIC WORKFLOW OPERATIONS — CALLER COMMITS OR ROLLS BACK */
+/*
+==============================================================================
+    05. ATOMIC WORKFLOW OPERATIONS — CALLER COMMITS OR ROLLS BACK
+==============================================================================
+
+    Define savepoint-protected workflows. Failures roll back their
+    changes and clear the active event before being re-raised.
+*/
+
+/*
+==============================================================================
+    PACKAGE SPECIFICATION : REPAIR_WORKFLOW_API
+==============================================================================
+
+    Expose audited workflows. The caller controls the final
+    COMMIT or ROLLBACK for each business transaction.
+*/
+
 CREATE OR REPLACE PACKAGE repair_workflow_api AUTHID DEFINER
 AS
+
  PROCEDURE check_in(
-   p_actor    IN  NUMBER,
-   p_reason   IN  VARCHAR2,
-   p_customer IN  NUMBER,
-   p_name     IN  VARCHAR2,
-   p_phone    IN  VARCHAR2,
-   p_device   IN  NUMBER,
-   p_serial   IN  VARCHAR2,
-   p_model    IN  VARCHAR2,
-   p_purchase IN  DATE,
-   p_expiry   IN  DATE,
-   p_intake   IN  DATE,
-   p_fault    IN  VARCHAR2,
-   p_job      OUT NUMBER
+   p_actor     IN  NUMBER,
+   p_reason    IN  VARCHAR2,
+   p_customer  IN  NUMBER,
+   p_name      IN  VARCHAR2,
+   p_phone     IN  VARCHAR2,
+   p_device    IN  NUMBER,
+   p_serial    IN  VARCHAR2,
+   p_model     IN  VARCHAR2,
+   p_purchase  IN  DATE,
+   p_expiry    IN  DATE,
+   p_intake    IN  DATE,
+   p_fault     IN  VARCHAR2,
+   p_job       OUT NUMBER
  );
+
  PROCEDURE prepare_estimate(
-   p_actor  IN  NUMBER,
-   p_job    IN  NUMBER,
-   p_labor  IN  NUMBER,
-   p_parts  IN  CLOB,
-   p_reason IN  VARCHAR2
+   p_actor   IN  NUMBER,
+   p_job     IN  NUMBER,
+   p_labor   IN  NUMBER,
+   p_parts   IN  CLOB,
+   p_reason  IN  VARCHAR2
  );
+
  PROCEDURE inspect(
-   p_actor    IN  NUMBER,
-   p_job      IN  NUMBER,
-   p_damage   IN  CHAR,
-   p_findings IN  VARCHAR2,
-   p_reason   IN  VARCHAR2
+   p_actor     IN  NUMBER,
+   p_job       IN  NUMBER,
+   p_damage    IN  CHAR,
+   p_findings  IN  VARCHAR2,
+   p_reason    IN  VARCHAR2
  );
+
  PROCEDURE update_price(
-   p_actor  IN  NUMBER,
-   p_role   IN  VARCHAR2,
-   p_part   IN  NUMBER,
-   p_price  IN  NUMBER,
-   p_reason IN  VARCHAR2
+   p_actor   IN  NUMBER,
+   p_role    IN  VARCHAR2,
+   p_part    IN  NUMBER,
+   p_price   IN  NUMBER,
+   p_reason  IN  VARCHAR2
  );
 END repair_workflow_api;
 /
+
+
+/*
+==============================================================================
+    PACKAGE BODY : REPAIR_WORKFLOW_API
+==============================================================================
+
+    Expose audited workflows. The caller controls the final
+    COMMIT or ROLLBACK for each business transaction.
+*/
+
 CREATE OR REPLACE PACKAGE BODY repair_workflow_api
 AS
+
+
+ /*
+ ==============================================================================
+     PROCEDURE : 01 - CHECK IN
+ ==============================================================================
+
+     Register or reuse the customer and device, open the repair,
+     and queue it for an estimate in the caller transaction.
+ */
+
  PROCEDURE check_in(
-   p_actor    IN  NUMBER,
-   p_reason   IN  VARCHAR2,
-   p_customer IN  NUMBER,
-   p_name     IN  VARCHAR2,
-   p_phone    IN  VARCHAR2,
-   p_device   IN  NUMBER,
-   p_serial   IN  VARCHAR2,
-   p_model    IN  VARCHAR2,
-   p_purchase IN  DATE,
-   p_expiry   IN  DATE,
-   p_intake   IN  DATE,
-   p_fault    IN  VARCHAR2,
-   p_job      OUT NUMBER
+   p_actor     IN  NUMBER,
+   p_reason    IN  VARCHAR2,
+   p_customer  IN  NUMBER,
+   p_name      IN  VARCHAR2,
+   p_phone     IN  VARCHAR2,
+   p_device    IN  NUMBER,
+   p_serial    IN  VARCHAR2,
+   p_model     IN  VARCHAR2,
+   p_purchase  IN  DATE,
+   p_expiry    IN  DATE,
+   p_intake    IN  DATE,
+   p_fault     IN  VARCHAR2,
+   p_job       OUT NUMBER
  )
  IS
    v_customer NUMBER := p_customer;
@@ -302,12 +454,22 @@ AS
 		RAISE;
  END;
 
+
+ /*
+ ==============================================================================
+     PROCEDURE : 02 - PREPARE ESTIMATE
+ ==============================================================================
+
+     Validate the repair stage, save parts and labor snapshots,
+     and move the repair to awaiting inspection.
+ */
+
  PROCEDURE prepare_estimate(
-   p_actor  IN  NUMBER,
-   p_job    IN  NUMBER,
-   p_labor  IN  NUMBER,
-   p_parts  IN  CLOB,
-   p_reason IN  VARCHAR2
+   p_actor   IN  NUMBER,
+   p_job     IN  NUMBER,
+   p_labor   IN  NUMBER,
+   p_parts   IN  CLOB,
+   p_reason  IN  VARCHAR2
  )
  IS
    v_stage VARCHAR2(30);
@@ -355,12 +517,22 @@ AS
 		RAISE;
  END;
 
+
+ /*
+ ==============================================================================
+     PROCEDURE : 03 - INSPECT
+ ==============================================================================
+
+     Delegate inspection and warranty evaluation to the core API.
+     Mark the repair evaluated and retain previous decision revisions.
+ */
+
  PROCEDURE inspect(
-   p_actor    IN  NUMBER,
-   p_job      IN  NUMBER,
-   p_damage   IN  CHAR,
-   p_findings IN  VARCHAR2,
-   p_reason   IN  VARCHAR2
+   p_actor     IN  NUMBER,
+   p_job       IN  NUMBER,
+   p_damage    IN  CHAR,
+   p_findings  IN  VARCHAR2,
+   p_reason    IN  VARCHAR2
  )
  IS
    v_stage VARCHAR2(30);
@@ -382,12 +554,22 @@ AS
 		RAISE;
  END;
 
+
+ /*
+ ==============================================================================
+     PROCEDURE : 04 - UPDATE PRICE
+ ==============================================================================
+
+     Delegate an authorized catalog price change to the audited
+     workflow or core implementation.
+ */
+
  PROCEDURE update_price(
-   p_actor  IN  NUMBER,
-   p_role   IN  VARCHAR2,
-   p_part   IN  NUMBER,
-   p_price  IN  NUMBER,
-   p_reason IN  VARCHAR2
+   p_actor   IN  NUMBER,
+   p_role    IN  VARCHAR2,
+   p_part    IN  NUMBER,
+   p_price   IN  NUMBER,
+   p_reason  IN  VARCHAR2
  )
  IS
  BEGIN
@@ -400,7 +582,14 @@ AS
 END repair_workflow_api;
 /
 
-/* Table guard/audit definitions were installed before importing evidence. */
+/*
+==============================================================================
+    06. COMPILATION VERIFICATION
+==============================================================================
+
+    Stop if the authorization or workflow package failed to compile.
+    Extension triggers were installed before importing evidence.
+*/
 
 DECLARE
   v_errors NUMBER;
@@ -412,4 +601,6 @@ BEGIN
 	END IF;
 END;
 /
+
+
 PROMPT Workflow upgrade ready. Next run 11_staff_role_apis.sql as REPAIR_PROJECT.

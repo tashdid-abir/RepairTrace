@@ -30,13 +30,13 @@ def test_atomic_operations_use_savepoints_without_committing():
         assert re.search(
             rf"SAVEPOINT workflow_action;\s+repair_access.require_actor\(p_actor,'{role}'\)", body
         )
-    assert text.index("@@10_workflow_audit_triggers.sql") < text.index("/* 03. IMPORT EXISTING")
+    assert text.index("@@10_workflow_audit_triggers.sql") < text.index("03. IMPORT EXISTING")
 
 
 def test_definer_wrappers_have_no_generic_dynamic_sql_or_other_role_forwarding():
     text = (SQL / "11_staff_role_apis.sql").read_text(encoding="utf-8")
     assert "EXECUTE IMMEDIATE" not in text.upper()
-    assert text.count("AUTHID DEFINER") == 6
+    assert len(re.findall(r"^CREATE OR REPLACE PACKAGE \w+ AUTHID DEFINER$", text, re.M)) == 6
     for role in ("FRONT_DESK", "SUPERVISOR", "INSPECTOR", "MANAGER"):
         assert f"repair_read_api.read_result(p_actor,'{role}'" in text
     access = (SQL / "10_repair_workflows.sql").read_text(encoding="utf-8")

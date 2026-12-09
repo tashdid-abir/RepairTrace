@@ -1,9 +1,44 @@
-/* Workflow extension: table guards and full before/after JSON. */
+/*
+==============================================================================
+    WORKFLOW AUDIT TRIGGER INSTALLATION
+==============================================================================
+
+    Purpose:
+    Create four guard/audit trigger pairs for customers, repair queues,
+    estimates, and estimate parts. Preserve before/after JSON snapshots.
+
+    How to run in CMD / SQL*Plus:
+    @10_workflow_audit_triggers.sql
+
+    Requirements:
+    Run as REPAIR_PROJECT after the extension tables exist. Normally
+    10_repair_workflows.sql includes this file automatically. Core
+    PROVENANCE_CTX must be valid. DDL commits automatically; audit rows
+    written by triggers share the business transaction.
+*/
+
+
+/*
+==============================================================================
+    EXECUTION CONFIGURATION
+==============================================================================
+*/
+
 WHENEVER SQLERROR EXIT FAILURE ROLLBACK
 SET DEFINE OFF
 SET SQLBLANKLINES ON
 
-/* TABLE. CUSTOMERS — GUARD / AUDIT */
+/*
+==============================================================================
+    TABLE : 01 - CUSTOMERS
+==============================================================================
+
+    Require an active event and protect customer primary keys.
+    Capture before/after names and contact references.
+*/
+
+-- Guard trigger: GUARD_CUSTOMERS
+
 CREATE OR REPLACE TRIGGER guard_customers
 BEFORE INSERT OR UPDATE OR DELETE ON customers
 FOR EACH ROW
@@ -16,6 +51,10 @@ BEGIN
 	END IF;
 END;
 /
+
+
+-- Audit trigger: AUDIT_CUSTOMERS
+
 CREATE OR REPLACE TRIGGER audit_customers
 AFTER INSERT OR UPDATE OR DELETE ON customers
 FOR EACH ROW
@@ -58,7 +97,17 @@ BEGIN
 END;
 /
 
-/* TABLE. REPAIR_WORKFLOW — GUARD / AUDIT */
+/*
+==============================================================================
+    TABLE : 02 - REPAIR_WORKFLOW
+==============================================================================
+
+    Require an active event and protect the repair link. Capture
+    stage, estimate, and registration attribution changes.
+*/
+
+-- Guard trigger: GUARD_REPAIR_WORKFLOW
+
 CREATE OR REPLACE TRIGGER guard_repair_workflow
 BEFORE INSERT OR UPDATE OR DELETE ON repair_workflow
 FOR EACH ROW
@@ -71,6 +120,10 @@ BEGIN
 	END IF;
 END;
 /
+
+
+-- Audit trigger: AUDIT_REPAIR_WORKFLOW
+
 CREATE OR REPLACE TRIGGER audit_repair_workflow
 AFTER INSERT OR UPDATE OR DELETE ON repair_workflow
 FOR EACH ROW
@@ -117,7 +170,17 @@ BEGIN
 END;
 /
 
-/* TABLE. REPAIR_ESTIMATES — GUARD / AUDIT */
+/*
+==============================================================================
+    TABLE : 03 - REPAIR_ESTIMATES
+==============================================================================
+
+    Require an active event and reject changes to saved estimates.
+    Capture each inserted preparation snapshot.
+*/
+
+-- Guard trigger: GUARD_REPAIR_ESTIMATES
+
 CREATE OR REPLACE TRIGGER guard_repair_estimates
 BEFORE INSERT OR UPDATE OR DELETE ON repair_estimates
 FOR EACH ROW
@@ -130,6 +193,10 @@ BEGIN
 	END IF;
 END;
 /
+
+
+-- Audit trigger: AUDIT_REPAIR_ESTIMATES
+
 CREATE OR REPLACE TRIGGER audit_repair_estimates
 AFTER INSERT OR UPDATE OR DELETE ON repair_estimates
 FOR EACH ROW
@@ -186,7 +253,17 @@ BEGIN
 END;
 /
 
-/* TABLE. ESTIMATE_PARTS — GUARD / AUDIT */
+/*
+==============================================================================
+    TABLE : 04 - ESTIMATE_PARTS
+==============================================================================
+
+    Require an active event and reject changes to saved part rows.
+    Capture the inserted quantity and unit-price snapshot.
+*/
+
+-- Guard trigger: GUARD_ESTIMATE_PARTS
+
 CREATE OR REPLACE TRIGGER guard_estimate_parts
 BEFORE INSERT OR UPDATE OR DELETE ON estimate_parts
 FOR EACH ROW
@@ -199,6 +276,10 @@ BEGIN
 	END IF;
 END;
 /
+
+
+-- Audit trigger: AUDIT_ESTIMATE_PARTS
+
 CREATE OR REPLACE TRIGGER audit_estimate_parts
 AFTER INSERT OR UPDATE OR DELETE ON estimate_parts
 FOR EACH ROW
